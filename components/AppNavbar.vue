@@ -131,7 +131,7 @@ onBeforeUnmount(() => {
             <div class="flex items-center justify-between border-b border-line px-5 py-4">
               <div class="flex items-center gap-2.5">
                 <span
-                  class="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04] font-mono text-[11px] font-medium tracking-[0.08em] text-white"
+                  class="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04] font-mono font-medium tracking-[0.08em] text-base"
                 >
                   {{ profile.initials }}
                 </span>

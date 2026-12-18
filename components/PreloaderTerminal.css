@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CLI Terminal Preloader — Step 2 (greeting + fake loading) + exit stub
+   CLI Terminal Preloader — greeting + fake loading + lightning exit
    ========================================================================== */
 
 .preloader-terminal {
@@ -88,8 +88,12 @@
 .preloader-terminal.is-exiting .terminal-main {
   animation: none;
   opacity: 0;
-  transform: scale(0.995);
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transform: scale(1.018);
+  filter: brightness(2.2);
+  transition:
+    opacity 0.28s ease 0.14s,
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.24s ease;
 }
 
 /* ---- Top chrome ----------------------------------------------------------- */
@@ -395,33 +399,50 @@
   text-transform: uppercase;
 }
 
-/* ---- Exit stub: horizontal strip shred ------------------------------------ */
-.shred-layer {
+/* ---- Exit: electric lightning burst --------------------------------------- */
+.lightning-exit {
   position: absolute;
   inset: 0;
   z-index: 20;
-  overflow: hidden;
   pointer-events: none;
+  overflow: hidden;
 }
 
-.shred-strip {
+.lightning-flash {
   position: absolute;
-  left: 0;
-  right: 0;
-  background: var(--term-bg);
-  border-top: 1px solid rgba(125, 249, 255, 0.07);
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85);
-  transform-origin: center;
-  animation: preloaderStripFall 0.75s cubic-bezier(0.45, 0.05, 0.55, 0.95) both;
-  will-change: transform, opacity;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.92) 0%, rgba(125, 249, 255, 0.35) 28%, transparent 68%),
+    rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: preloaderLightningFlash 0.72s ease-out both;
 }
 
-/* Fade non-strip chrome during exit */
+.lightning-bolts {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--term-cyan);
+  filter: drop-shadow(0 0 8px rgba(125, 249, 255, 0.9))
+    drop-shadow(0 0 22px rgba(165, 214, 0, 0.55));
+}
+
+.lightning-bolt {
+  opacity: 0;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: preloaderLightningBolt var(--bolt-duration, 0.6s) ease-out var(--bolt-delay, 0s) both;
+  will-change: transform, opacity, stroke-dashoffset;
+}
+
+/* Fade non-bolt chrome during exit */
 .preloader-terminal.is-exiting .terminal-ticker,
 .preloader-terminal.is-exiting .terminal-hint,
 .preloader-terminal.is-exiting .matrix-rain {
   opacity: 0;
-  transition: opacity 0.18s ease;
+  transition: opacity 0.14s ease;
 }
 
 /* ---- Reduced motion ------------------------------------------------------- */
@@ -442,7 +463,7 @@
 .preloader-terminal.is-reduced .terminal-hint,
 .preloader-terminal.is-reduced .scan-sweep,
 .preloader-terminal.is-reduced .ready-ring,
-.preloader-terminal.is-reduced .shred-layer {
+.preloader-terminal.is-reduced .lightning-exit {
   display: none;
 }
 
@@ -469,7 +490,7 @@
   .terminal-hint,
   .scan-sweep,
   .ready-ring,
-  .shred-layer {
+  .lightning-exit {
     display: none;
   }
 
@@ -637,13 +658,41 @@
   }
 }
 
-@keyframes preloaderStripFall {
+@keyframes preloaderLightningFlash {
   0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  16% {
+    opacity: 0.18;
+  }
+  24% {
+    opacity: 0.85;
+  }
+  42% {
+    opacity: 0.12;
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--drift, 0), var(--fall, 40vh), 0) rotate(var(--rot, 0deg));
+  }
+}
+
+@keyframes preloaderLightningBolt {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1400;
+  }
+  12% {
+    opacity: var(--bolt-opacity, 1);
+  }
+  45% {
+    opacity: var(--bolt-opacity, 1);
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -260;
   }
 }

@@ -58,116 +58,22 @@ const hostname = computed(() => {
 
 <template>
   <article
-    class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/40 transition duration-300 ease-out-expo hover:-translate-y-1 hover:border-line-strong hover:bg-surface/70 hover:shadow-lift focus-within:border-white/30"
+    class="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface/40 transition duration-300 ease-out-expo hover:-translate-y-1 hover:border-line-strong hover:bg-surface/70 hover:shadow-lift focus-within:border-white/30"
   >
-    <div class="p-3 pb-0">
+    <div class="min-w-0 p-3 pb-0">
       <div
-        class="relative overflow-hidden rounded-xl border border-line bg-[#0A0A0A] transition-transform duration-500 ease-out-expo group-hover:scale-[1.01]"
-        aria-hidden="true"
+        class="relative h-[220px] overflow-hidden rounded-t-lg border-b border-line bg-gradient-to-br from-surface/30 via-surface/20 to-surface/30"
       >
-        <div class="flex h-8 items-center gap-2 border-b border-white/[0.06] bg-white/[0.02] px-3">
-          <span class="flex items-center gap-1.5">
-            <span class="h-1.5 w-1.5 rounded-full bg-white/15" />
-            <span class="h-1.5 w-1.5 rounded-full bg-white/15" />
-            <span class="h-1.5 w-1.5 rounded-full bg-white/15" />
-          </span>
-          <span
-            class="ml-1 flex min-w-0 flex-1 items-center gap-1.5 rounded-md border border-white/[0.06] bg-canvas/70 px-2 py-1"
-          >
-            <span class="h-1 w-1 shrink-0 rounded-full bg-white/80" />
-            <span class="truncate font-mono text-[8px] text-neutral-500">{{ hostname }}</span>
-          </span>
-        </div>
-
-        <div class="relative aspect-[16/9] overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-br" :class="tone.wash" />
-
-          <div
-            class="absolute -right-5 -top-7 select-none font-mono text-[5.5rem] font-semibold leading-none tracking-tighter text-white/[0.045]"
-          >
+        <div class="flex h-full items-center justify-center">
+          <span class="text-5xl font-semibold tracking-widest text-white/20">
             {{ project.preview.monogram }}
-          </div>
-
-          <div class="relative flex h-full flex-col p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-3">
-              <span
-                class="font-mono text-[8px] uppercase tracking-[0.18em] text-white/50"
-              >
-                {{ categoryLabel }}
-              </span>
-              <span class="h-1.5 w-1.5 rounded-full" :class="tone.dot" />
-            </div>
-
-            <div v-if="project.preview.motif === 'dashboard'" class="mt-4 grid flex-1 grid-cols-3 gap-2">
-              <div class="col-span-2 flex flex-col rounded-lg border border-white/[0.08] bg-white/[0.04] p-3">
-                <div class="h-1 w-10 rounded-full bg-white/20" />
-                <div class="mt-auto flex h-12 items-end gap-1.5">
-                  <span
-                    v-for="height in [42, 68, 54, 82, 61, 94, 72]"
-                    :key="height"
-                    class="flex-1 rounded-sm bg-white/15"
-                    :style="{ height: `${height}%` }"
-                  />
-                </div>
-              </div>
-              <div class="space-y-2">
-                <div class="rounded-lg border border-white/[0.08] bg-white/[0.04] p-2.5">
-                  <div class="h-1 w-6 rounded-full bg-white/20" />
-                  <div class="mt-2 h-3 w-10 rounded bg-white/10" />
-                </div>
-                <div class="rounded-lg border border-white/[0.08] bg-white/[0.04] p-2.5">
-                  <div class="h-1 w-8 rounded-full bg-white/20" />
-                  <div class="mt-2 h-3 w-7 rounded bg-white/10" />
-                </div>
-              </div>
-            </div>
-
-            <div
-              v-else-if="project.preview.motif === 'commerce'"
-              class="mt-4 grid flex-1 grid-cols-3 gap-2"
-            >
-              <div
-                v-for="tile in 3"
-                :key="tile"
-                class="flex flex-col rounded-lg border border-white/[0.08] bg-white/[0.04] p-2"
-              >
-                <div
-                  class="flex-1 rounded-md bg-gradient-to-br from-white/[0.16] to-white/[0.03]"
-                />
-                <div class="mt-2 h-1 w-8 rounded-full bg-white/20" />
-                <div class="mt-1.5 h-1 w-5 rounded-full bg-white/10" />
-              </div>
-            </div>
-
-            <div v-else class="mt-4 grid flex-1 grid-cols-5 gap-2">
-              <div class="col-span-3 flex flex-col rounded-lg border border-white/[0.08] bg-white/[0.04] p-3">
-                <div class="h-1 w-12 rounded-full bg-white/20" />
-                <div class="mt-2 h-1 w-full rounded-full bg-white/10" />
-                <div class="mt-1.5 h-1 w-4/5 rounded-full bg-white/10" />
-                <div class="mt-3 h-5 w-14 rounded bg-white/10" />
-              </div>
-              <div
-                class="col-span-2 rounded-lg border border-white/[0.08] bg-gradient-to-br from-white/[0.12] to-transparent"
-              />
-            </div>
-
-            <div
-              class="mt-3 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-2.5"
-            >
-              <span class="font-mono text-[8px] uppercase tracking-[0.14em] text-white/40">
-                {{ project.status }}
-              </span>
-              <span class="truncate font-mono text-[9px] text-white/60">
-                {{ project.impact.value }} · {{ project.impact.label }}
-              </span>
-            </div>
-          </div>
+          </span>
         </div>
       </div>
     </div>
 
-    <div class="flex flex-1 flex-col p-5 sm:p-6">
-      <div class="flex items-center justify-between gap-3">
+    <div class="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+      <div class="flex min-w-0 items-center justify-between gap-3">
         <span
           class="font-mono text-[9px] uppercase tracking-[0.18em]"
           :class="tone.text"
@@ -175,7 +81,7 @@ const hostname = computed(() => {
           {{ categoryLabel }}
         </span>
 
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-2">
           <span
             v-if="project.status === 'In Progress'"
             class="rounded border border-white/30 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-300"
@@ -197,37 +103,45 @@ const hostname = computed(() => {
         </div>
       </div>
 
-      <h3 class="mt-2.5 text-lg font-semibold tracking-[-0.02em] text-white sm:text-xl">
+      <h3 class="mt-2.5 break-words text-lg font-semibold tracking-[-0.02em] text-white sm:text-xl">
         {{ project.name }}
       </h3>
 
-      <p class="mt-2 text-[13.5px] leading-relaxed text-neutral-400">
+      <p class="mt-2 break-words text-base leading-relaxed text-neutral-400">
         {{ project.summary }}
       </p>
 
-      <dl class="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
-        <div>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <span
+          v-for="tag in project.stack.slice(0, 5)"
+          :key="tag"
+          class="inline-flex max-w-full items-center gap-1 break-all rounded-md border border-line bg-surface/50 px-2.5 py-1 text-[10px] font-medium text-neutral-400"
+        >
+          {{ tag }}
+        </span>
+      </div>
+
+      <dl class="mt-5 grid min-w-0 gap-4 border-t border-line pt-5 sm:grid-cols-2">
+        <div class="min-w-0">
           <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-500">
             Business challenge
           </dt>
-          <dd class="mt-1.5 line-clamp-3 text-[12.5px] leading-relaxed text-neutral-500">
+          <dd class="mt-1.5 break-words text-[12.5px] leading-relaxed text-neutral-500">
             {{ project.challenge }}
           </dd>
         </div>
-        <div>
+        <div class="min-w-0">
           <dt class="font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-500">
             Delivered solution
           </dt>
-          <dd class="mt-1.5 line-clamp-3 text-[12.5px] leading-relaxed text-neutral-500">
+          <dd class="mt-1.5 break-words text-[12.5px] leading-relaxed text-neutral-500">
             {{ project.solution }}
           </dd>
         </div>
       </dl>
 
-      <div
-        class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5"
-      >
-        <div class="flex min-w-0 items-baseline gap-2">
+      <div class="mt-auto flex min-w-0 flex-col items-center gap-3 border-t border-line pt-5">
+        <div class="flex min-w-0 max-w-full items-baseline gap-2">
           <span class="shrink-0 font-mono text-lg font-medium tracking-tight text-white">
             {{ project.impact.value }}
           </span>

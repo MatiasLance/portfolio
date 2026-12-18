@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import { ArrowRight, CalendarDays } from 'lucide-vue-next'
 import { hero, metrics, profile } from '~/data/portfolio'
-
-const descriptionParagraphs = computed(() =>
-  hero.description
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean),
-)
 </script>
 
 <template>
@@ -58,17 +51,24 @@ const descriptionParagraphs = computed(() =>
             class="animate-fade-up mt-7 text-[clamp(2.25rem,6.8vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-white"
             style="animation-delay: 80ms"
           >
-            {{ hero.headline }}
-            <br class="hidden sm:block" />
-            <span class="text-gradient text-shadow-glow">{{ hero.headlineAccent }}</span>
+            {{ profile.name }}
           </h1>
 
+          <div class="animate-fade-up mt-2 text-[clamp(1rem,3vw,1.25rem)] font-medium text-white/90">
+            Full-stack Developer · DevOps Engineer
+          </div>
+
+          <div class="animate-fade-up mt-2 text-[13px] text-white/60">
+            Laravel · Nuxt · WordPress · Docker · Linux
+          </div>
+
           <div
-            class="animate-fade-up mt-6 max-w-xl space-y-4 text-base leading-relaxed text-neutral-400 sm:text-lg"
+            class="animate-fade-up mt-4 max-w-xl space-y-2 text-base leading-relaxed text-neutral-400 sm:text-lg"
             style="animation-delay: 150ms"
           >
-            <p v-for="(paragraph, index) in descriptionParagraphs" :key="index">
-              {{ paragraph }}
+            <p>
+              I design, develop, and ship platforms on containerised Linux infrastructure —
+              measurable outcomes, no hosting bloat.
             </p>
           </div>
 
@@ -92,15 +92,6 @@ const descriptionParagraphs = computed(() =>
             </a>
           </div>
 
-          <div
-            class="animate-fade-up mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] text-neutral-500"
-            style="animation-delay: 290ms"
-          >
-            <span class="h-px w-6 bg-line-strong" aria-hidden="true" />
-            <span>{{ hero.note }}</span>
-            <span class="hidden h-1 w-1 rounded-full bg-neutral-700 sm:block" aria-hidden="true" />
-            <span class="hidden font-mono uppercase tracking-[0.14em] sm:inline">{{ profile.timezone }}</span>
-          </div>
         </div>
 
         <aside
