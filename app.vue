@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { profile, site, solutions, techCategories } from '~/data/portfolio'
+import PreloaderTerminal from '~/components/PreloaderTerminal.vue'
 
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = String(runtimeConfig.public.siteUrl).replace(/\/$/, '')
@@ -57,7 +58,9 @@ useHead({
 
 <template>
   <div id="top" class="relative min-h-screen overflow-x-clip">
-    <PortalTransferPreloader />
+    <ClientOnly>
+      <PreloaderTerminal />
+    </ClientOnly>
 
     <a href="#main-content" class="skip-link">Skip to content</a>
 

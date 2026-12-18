@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { ArrowRight, CalendarDays } from 'lucide-vue-next'
 import { hero, metrics, profile } from '~/data/portfolio'
+
+const descriptionParagraphs = computed(() =>
+  hero.description
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean),
+)
 </script>
 
 <template>
@@ -56,12 +63,14 @@ import { hero, metrics, profile } from '~/data/portfolio'
             <span class="text-gradient text-shadow-glow">{{ hero.headlineAccent }}</span>
           </h1>
 
-          <p
-            class="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg"
+          <div
+            class="animate-fade-up mt-6 max-w-xl space-y-4 text-base leading-relaxed text-neutral-400 sm:text-lg"
             style="animation-delay: 150ms"
           >
-            {{ hero.description }}
-          </p>
+            <p v-for="(paragraph, index) in descriptionParagraphs" :key="index">
+              {{ paragraph }}
+            </p>
+          </div>
 
           <div
             class="animate-fade-up mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"

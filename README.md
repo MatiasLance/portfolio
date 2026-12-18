@@ -94,9 +94,19 @@ If you change the shape of the content, update `types/portfolio.ts` at the same 
 
 ## Contact form
 
-The inquiry form validates on the client and prepares a `mailto:` draft containing the name, email, company, selected scope, and project context. It does not send data to a server.
+The inquiry form validates on the client (name ≥ 2 chars, valid email, message ≥ 20 chars, scope whitelist) and POSTs JSON to `/api/contact` with an `Authorization: Bearer <CONTACT_API_TOKEN>` header. On success it shows a confirmation panel; validation and server errors are surfaced on the form.
 
-To connect a real form backend, replace the `window.location.href = draftHref.value` line in `components/ContactFooter.vue` with a `$fetch` call to your endpoint. Keep the existing validation and success state. Update `profile.email` in `data/portfolio.ts` to change the destination address.
+## Contact endpoint
+
+A standalone Express endpoint validates the payload, requires a Bearer token, rate limits every request, and sends the inquiry to the portfolio owner's Gmail via SMTP (nodemailer).
+
+- Endpoint: `POST /api/contact`
+- Auth: `Authorization: Bearer <CONTACT_API_TOKEN>`
+- Rate limit: `RATE_LIMIT_MAX` (default 5) requests per `RATE_LIMIT_WINDOW_MS` (default 60000 ms); exceeded requests get `429` with a `Retry-After` header
+- Payload fields (only these are allowed): `name` (string, min 2 chars), `email` (valid email), `company` (optional, string), `scope` (optional, one of `web-app`, `ecommerce`, `devops`, `wordpress`; default `web-app`), `message` (string, min 20 chars)
+- Gmail SMTP: set `GMAIL_USER`, `GMAIL_APP_PASSWORD`, and optionally `CONTACT_TO` (defaults to `GMAIL_USER`)
+
+Run it locally with `npm run server` (listens on port 3000 by default), or via Docker Compose (service `api`, host port `API_PORT`, default 3001).
 
 ## Quality checks
 
@@ -145,6 +155,8 @@ docker compose down
 ```
 
 Copy `.env.example` to `.env` to change the host port, base URL, or canonical site URL. Nginx caches `_nuxt/` assets immutably and falls back to `index.html` for anchor-based navigation.
+
+The compose file also defines an `api` service (built from the `api` stage) that runs the contact endpoint on host port `API_PORT` (default 3001). Configure `CONTACT_API_TOKEN`, `GMAIL_USER`, and `GMAIL_APP_PASSWORD` in `.env`.
 
 For hot reload inside Docker:
 

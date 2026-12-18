@@ -17,85 +17,78 @@
         Skip Portal
       </button>
 
-      <div class="portal-field" aria-hidden="true">
-        <div class="portal-grid" />
-        <div class="portal-sweep" />
-        <div class="portal-rings">
-          <span
-            v-for="ring in 5"
-            :key="`ring-${ring}`"
-            class="portal-ring"
-            :style="{ '--index': ring }"
-          />
-        </div>
-        <div class="portal-arcs">
-          <span
-            v-for="arc in 3"
-            :key="`arc-${arc}`"
-            class="portal-arc"
-            :style="{ '--index': arc }"
-          />
-        </div>
-        <div class="portal-core" />
-        <div class="portal-flash" />
-      </div>
-
-      <div class="portal-frame">
-        <div class="portal-status" aria-hidden="true">
-          <span class="portal-status-dot" />
-          <span>{{ statusText }}</span>
-          <span class="portal-status-line" />
-          <span class="portal-status-code">0x{{ displayAlias.toUpperCase() }}</span>
+      <!-- Full-screen Ubuntu CLI overlay -->
+      <div class="ubuntu-cli">
+        <div class="cli-header">
+          <span class="cli-title">marcelo@portfolio:~$</span>
         </div>
 
-        <div class="portal-identity" aria-hidden="true">
-          <p class="portal-alias">{{ displayAlias }}</p>
+        <div class="cli-container">
+          <div class="cli-output" ref="cliOutput" aria-live="polite">
+            <div class="cli-line">
+              <span class="cli-prompt">marcelo@portfolio:</span>
+              <span class="cli-path">~/portfolio</span>
+              <span class="cli-cursor"></span>
+            </div>
 
-          <h1 class="portal-name">
-            <template v-for="(group, wordIndex) in nameWords" :key="`name-word-${wordIndex}`">
-              <span class="portal-word">
-                <span
-                  v-for="(char, charIndex) in group.chars"
-                  :key="`name-char-${wordIndex}-${charIndex}`"
-                  class="portal-char"
-                  :class="{ 'is-visible': group.offset + charIndex < nameCount }"
-                >{{ char }}</span>
+            <div class="cli-line">
+              <span class="cli-output-text">Welcome back, Marcelo.</span>
+            </div>
+
+            <div class="cli-line">
+              <span class="cli-output-text">I see you're ready to build something remarkable.</span>
+            </div>
+
+            <div class="cli-line">
+              <span class="cli-output-text">Your portfolio needs a resilient platform.</span>
+            </div>
+
+            <div class="cli-line">
+              <span class="cli-output-text">Shall we start with Docker Compose?</span>
+            </div>
+          </div>
+
+          <!-- Command input area -->
+          <div class="cli-input-area">
+            <div class="cli-input-box">
+              <span class="cli-prompt">marcelo@portfolio:~$ </span>
+              <input
+                ref="cliInput"
+                type="text"
+                @keydown.enter="handleCommand"
+                autocomplete="off"
+                class="cli-input"
+                placeholder="Start project..."
+                aria-label="Command input"
+              />
+            </div>
+
+            <div class="cli-suggestions" ref="cliSuggestions">
+              <span class="cli-suggestion" v-for="cmd in suggestions" :key="cmd" @click="selectSuggestion(cmd)">
+                {{ cmd }}
               </span>
-              <span v-if="wordIndex < nameWords.length - 1" class="portal-word-space">{{ ' ' }}</span>
-            </template>
-          </h1>
-
-          <p class="portal-role">
-            <template v-for="(group, wordIndex) in roleWords" :key="`role-word-${wordIndex}`">
-              <span class="portal-word">
-                <span
-                  v-for="(char, charIndex) in group.chars"
-                  :key="`role-char-${wordIndex}-${charIndex}`"
-                  class="portal-char"
-                  :class="{ 'is-visible': group.offset + charIndex < roleCount }"
-                >{{ char }}</span>
-              </span>
-              <span v-if="wordIndex < roleWords.length - 1" class="portal-word-space">{{ ' ' }}</span>
-            </template>
-          </p>
+            </div>
+          </div>
         </div>
 
-        <div class="portal-stack" aria-hidden="true">
-          <span
-            v-for="(item, index) in stack"
-            :key="item"
-            class="portal-pill"
-            :class="{ 'is-visible': index < stackCount }"
+        <!-- Progress area (simulates docker compose) -->
+        <div class="cli-progress" v-if="showProgress">
+          <div class="cli-progress-bar" :style="{ width: progress + '%' }" />
+          <span class="cli-progress-text">{{ progressText }}</span>
+        </div>
+
+        <!-- Success state -->
+        <div class="cli-success" v-if="showSuccess">
+          <div class="cli-success-icon" />
+          <span class="cli-success-text">Infrastructure ready.</span>
+          <button
+            class="cli-continue-btn"
+            @click="complete"
+            aria-label="Continue to portfolio"
           >
-            {{ item }}
-          </span>
+            Continue
+          </button>
         </div>
-
-        <p class="portal-footer" aria-hidden="true">
-          <span>PORTAL TRANSFER / 2026</span>
-          <span class="portal-footer-rule" />
-          <span>ENTERING INTERFACE</span>
-        </p>
       </div>
     </div>
   </Teleport>
@@ -108,50 +101,32 @@ const displayName = 'Marcelo Matias'
 const displayRole = profile.role
 const displayAlias = 'Lance'
 
-const stack = [
-  'Laravel 13',
-  'Laravel Reverb',
-  'Nuxt 4',
-  'Vue 3',
-  'TypeScript',
-  'MySQL',
-  'Docker',
-  'Nginx',
-]
-
-type WordGroup = {
-  word: string
-  chars: string[]
-  offset: number
-}
-
-function groupWords(value: string): WordGroup[] {
-  let offset = 0
-
-  return value.split(' ').map((word) => {
-    const chars = Array.from(word)
-    const group = { word, chars, offset }
-    offset += chars.length
-    return group
-  })
-}
-
-const nameWords = groupWords(displayName)
-const roleWords = groupWords(displayRole)
-const nameChars = Array.from(displayName)
-const roleChars = Array.from(displayRole)
-
 const visible = ref(true)
 const exiting = ref(false)
-const reducedMotion = ref(false)
 const warping = ref(false)
-const nameCount = ref(0)
-const roleCount = ref(0)
-const stackCount = ref(0)
-const statusText = ref('RIFT DETECTED // OPENING PORTAL')
+const reducedMotion = ref(false)
 
 const timers: ReturnType<typeof setTimeout>[] = []
 let previousOverflow = ''
+
+const suggestions = [
+  'docker compose up',
+  'docker compose down',
+  'docker compose build',
+]
+
+const promptHistory: string[] = []
+let commandHistoryIndex = -1
+
+const showProgress = ref(false)
+const progress = ref(0)
+const progressText = ref('')
+
+const showSuccess = ref(false)
+
+const cliOutput = ref<HTMLElement | null>(null)
+const cliInput = ref<HTMLInputElement | null>(null)
+const cliSuggestions = ref<HTMLElement | null>(null)
 
 function schedule(delay: number, callback: () => void) {
   const timer = setTimeout(callback, delay)
@@ -167,12 +142,35 @@ function unlockScroll() {
 function skipPortal() {
   timers.forEach(clearTimeout)
   timers.length = 0
-  statusText.value = 'PORTAL SKIPPED // ENTERING'
-  warping.value = true
   exiting.value = true
   schedule(320, () => {
     visible.value = false
     unlockScroll()
+  })
+}
+
+function appendLine(text: string, className = '') {
+  if (!cliOutput.value) return
+  const div = document.createElement('div')
+  div.className = `cli-line${className ? ' ' + className : ''}`
+  div.textContent = text
+  cliOutput.value.appendChild(div)
+  cliOutput.value.scrollTop = cliOutput.value.scrollHeight
+}
+
+function typeText(element: HTMLElement, text: string, speed = 30) {
+  return new Promise<void>(resolve => {
+    let i = 0
+    element.textContent = ''
+    const timer = setInterval(() => {
+      if (i < text.length) {
+        element.textContent += text.charAt(i)
+        i++
+      } else {
+        clearInterval(timer)
+        resolve()
+      }
+    }, speed)
   })
 }
 
@@ -187,66 +185,186 @@ onMounted(() => {
   previousOverflow = document.body.style.overflow
   document.body.style.overflow = 'hidden'
 
-  const nameStart = 4000
-  const nameInterval = 110
-  const roleStart = 5600
-  const roleInterval = 75
-  const stackStart = 8200
-  const pillInterval = 320
-  const pillDuration = 300
-  const stackEnd = stackStart + (stack.length - 1) * pillInterval + pillDuration
-  const warpStart = 11000
-  const exitStart = 11800
-  const unmountAt = 12600
+  // Initialize CLI animation sequence
+  schedule(500, () => {
+    const cursor = cliOutput.value?.querySelector('.cli-cursor')
+    if (cursor) cursor.style.opacity = '1'
+  })
 
-  nameChars.forEach((_, index) => {
-    schedule(nameStart + index * nameInterval, () => {
-      nameCount.value = index + 1
+  schedule(1200, () => {
+    appendLine('Welcome back, Marcelo.', '')
+  })
+
+  schedule(2200, () => {
+    appendLine('I see you\'re ready to build something remarkable.', '')
+  })
+
+  schedule(3200, () => {
+    appendLine('Your portfolio needs a resilient platform.', '')
+  })
+
+  schedule(4200, () => {
+    appendLine('Shall we start with Docker Compose?', '')
+    // Focus the input after a brief delay
+    schedule(4300, () => {
+      cliInput.value?.focus()
     })
   })
 
-  roleChars.forEach((_, index) => {
-    schedule(roleStart + index * roleInterval, () => {
-      roleCount.value = index + 1
-    })
-  })
+  // Handle command input
+  function onInput(e: Event) {
+    const input = e.target as HTMLInputElement
+    const value = input.value.trim()
 
-  stack.forEach((_, index) => {
-    schedule(stackStart + index * pillInterval, () => {
-      stackCount.value = index + 1
-    })
-  })
+    if (value && e.key === 'Enter') {
+      handleCommand(value)
+    }
+  }
 
-  schedule(4000, () => {
-    statusText.value = 'IDENTITY SYNC // MARCELO MATIAS'
-  })
-
-  schedule(stackStart, () => {
-    statusText.value = 'STACK TRANSFER // ACTIVE'
-  })
-
-  schedule(warpStart, () => {
-    warping.value = true
-    statusText.value = 'WARP SURGE // ENTERING'
-  })
-
-  schedule(exitStart, () => {
-    exiting.value = true
-  })
-
-  schedule(unmountAt, () => {
-    visible.value = false
-    unlockScroll()
-  })
+  // Prevent default form submission etc.
+  if (cliInput.value) {
+    cliInput.value.addEventListener('keydown', onInput)
+  }
 })
 
 onBeforeUnmount(() => {
   timers.forEach(clearTimeout)
   unlockScroll()
 })
+
+// Command handling
+function handleCommand(cmd: string) {
+  const lowerCmd = cmd.toLowerCase().trim()
+  promptHistory.push(cmd)
+  commandHistoryIndex = promptHistory.length
+
+  // Add user command to output
+  appendLine(`marcelo@portfolio:~$ ${cmd}`, 'user-command')
+
+  // Process commands
+  switch (lowerCmd) {
+    case 'docker compose up':
+      startDockerCompose()
+      break
+    case 'docker compose down':
+      startDockerComposeDown()
+      break
+    case 'docker compose build':
+      startDockerComposeBuild()
+      break
+    case 'help':
+      showHelp()
+      break
+    default:
+      appendLine('<span class="cli-unknown">Command not found.</span>', 'error')
+      setTimeout(() => {
+        resetInput()
+      }, 1500)
+  }
+}
+
+function startDockerCompose() {
+  showProgress.value = true
+  progress.value = 0
+  progressText.value = 'Building services...'
+
+  // Simulate docker compose steps
+  const steps = [
+    { text: 'Building web service...', duration: 1000 },
+    { text: 'Building db service...', duration: 1000 },
+    { text: 'Building nginx service...', duration: 1000 },
+    { text: 'Creating network...', duration: 500 },
+    { text: 'Starting containers...', duration: 1500 },
+    { text: 'Container web-1 is healthy', duration: 500 },
+    { text: 'Container db-1 is healthy', duration: 500 },
+  ]
+
+  let stepIndex = 0
+  const interval = setInterval(() => {
+    if (stepIndex < steps.length) {
+      const step = steps[stepIndex]
+      progressText.value = step.text
+      progress.value = Math.min(100, ((stepIndex + 1) / steps.length) * 100)
+      stepIndex++
+    } else {
+      clearInterval(interval)
+      showProgress.value = false
+      showSuccess.value = true
+    }
+  }, 600)
+}
+
+function startDockerComposeDown() {
+  appendLine('<span class="cli-output-text">Stopping containers...</span>', '')
+  appendLine('<span class="cli-output-text">Removing containers...</span>', '')
+  appendLine('<span class="cli-output-text">Network removed.</span>', '')
+  schedule(2000, () => {
+    appendLine('<span class="cli-output-text">Done. Type `docker compose up` to restart.</span>', '')
+    resetInput()
+  })
+}
+
+function startDockerComposeBuild() {
+  showProgress.value = true
+  progress.value = 0
+  progressText.value = 'Building images...'
+
+  let stepIndex = 0
+  const steps = [
+    { text: 'Building web service image...', duration: 800 },
+    { text: 'Building db service image...', duration: 800 },
+    { text: 'Building nginx service image...', duration: 800 },
+    { text: 'Images built successfully.', duration: 500 },
+  ]
+
+  const interval = setInterval(() => {
+    if (stepIndex < steps.length) {
+      const step = steps[stepIndex]
+      progressText.value = step.text
+      progress.value = Math.min(100, ((stepIndex + 1) / steps.length) * 100)
+      stepIndex++
+    } else {
+      clearInterval(interval)
+      progressText.value = 'Build complete.'
+      schedule(1500, () => {
+        showProgress.value = false
+        showSuccess.value = true
+      })
+    }
+  }, 500)
+}
+
+function showHelp() {
+  appendLine('<span class="cli-output-text">Available commands:</span>', '')
+  appendLine('<span class="cli-output-text">  docker compose up     Start the project</span>', '')
+  appendLine('<span class="cli-output-text">  docker compose down   Stop the project</span>', '')
+  appendLine('<span class="cli-output-text">  docker compose build  Build images</span>', '')
+  appendLine('<span class="cli-output-text">  help                Show this help</span>', '')
+  schedule(2000, resetInput)
+}
+
+function selectSuggestion(cmd: string) {
+  handleCommand(cmd)
+}
+
+function resetInput() {
+  if (cliInput.value) {
+    cliInput.value.value = ''
+    cliInput.value.focus()
+  }
+  schedule(1000, () => {
+    showSuccess.value = true
+  })
+}
+
+function complete() {
+  visible.value = false
+  unlockScroll()
+}
 </script>
 
 <style scoped>
+/* --- Portal preloader base --- */
 .portal-preloader {
   position: fixed;
   inset: 0;
@@ -265,6 +383,7 @@ onBeforeUnmount(() => {
   opacity: 0;
 }
 
+/* --- Skip button --- */
 .portal-skip {
   position: absolute;
   top: 1rem;
@@ -294,442 +413,218 @@ onBeforeUnmount(() => {
   outline: none;
 }
 
-.portal-field {
-  position: absolute;
+/* --- Ubuntu CLI overlay --- */
+.ubuntu-cli {
+  position: fixed;
   inset: 0;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: #1e1e1e;
+  color: #c5c5c5;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cli-header {
+  height: 3rem;
+  border-bottom: 1px solid #3a3a3a;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  justify-content: flex-end;
+}
+
+.cli-title {
+  color: #7a7a7a;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.cli-container {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cli-output {
+  flex: 1;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cli-line {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.cli-prompt {
+  color: #7a7a7a;
+  font-size: 12px;
+}
+
+.cli-cursor {
+  color: #c5c5c5;
+  animation: blink 1s step-end infinite;
+  display: inline-block;
+  width: 0;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cli-output-text {
+  color: #e5e5e5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cli-input-area {
+  padding-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cli-input-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #252525;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  padding: 0 0.75rem;
+}
+
+.cli-input {
+  all: unset;
+  color: #c5c5c5;
+  font-size: 13px;
+  background: transparent;
+  outline: none;
+  width: 100%;
+}
+
+.cli-input::placeholder {
+  color: #6a6a6a;
+}
+
+.cli-suggestions {
+  margin-top: 0.5rem;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.cli-suggestion {
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  color: #c5c5c5;
+  font-size: 12px;
+  transition: background 0.15s;
+}
+
+.cli-suggestion:hover {
+  background: #3a3a3a;
+}
+
+.cli-progress {
+  margin-top: 1rem;
+  height: 8px;
+  background: #252525;
+  border-radius: 4px;
   overflow: hidden;
 }
 
-.portal-grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.18;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 62% 56% at 50% 50%, black 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 62% 56% at 50% 50%, black 0%, transparent 78%);
+.cli-progress-bar {
+  height: 100%;
+  background: #39db77;
+  width: 0%;
+  transition: width 0.3s ease;
 }
 
-.portal-sweep {
-  position: absolute;
-  inset: -20% -40%;
-  background: linear-gradient(
-    100deg,
-    transparent 42%,
-    rgba(255, 255, 255, 0.1) 49%,
-    rgba(255, 255, 255, 0.22) 50%,
-    rgba(255, 255, 255, 0.1) 51%,
-    transparent 58%
-  );
-  transform: translateX(-120%);
-  animation: portal-sweep 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s both;
-  mix-blend-mode: screen;
+.cli-progress-text {
+  margin-left: 1rem;
+  color: #888;
+  font-size: 12px;
+  line-height: 8px;
 }
 
-.portal-rings {
-  position: relative;
-  width: min(72vmin, 46rem);
-  aspect-ratio: 1;
-}
-
-.portal-ring {
-  position: absolute;
-  inset: calc(var(--index) * 5.5%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 9999px;
-  scale: 0;
-  opacity: 0;
-  will-change: scale, opacity, rotate;
-  animation:
-    portal-ring-open 1.1s cubic-bezier(0.16, 1, 0.3, 1) both,
-    portal-ring-spin 8s linear infinite;
-  animation-delay: calc((var(--index) - 1) * 0.16s), calc((var(--index) - 1) * 0.16s);
-}
-
-.is-warping .portal-ring {
-  scale: 1.28;
-  opacity: 1;
-  transition: scale 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
-}
-
-.portal-arcs {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-
-.portal-arc {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: min(62vmin, 40rem);
-  aspect-ratio: 1;
-  border-radius: 9999px;
-  border: 2px solid transparent;
-  border-top-color: #ffffff;
-  border-right-color: rgba(255, 255, 255, 0.34);
-  opacity: 0.82;
-  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.45));
-  rotate: 0deg;
-  animation: portal-arc-spin 2.2s linear infinite;
-  animation-delay: calc((var(--index) - 1) * 0.28s);
-}
-
-.is-warping .portal-arc {
-  scale: 1.18;
-  opacity: 1;
-  transition: scale 0.5s ease, opacity 0.3s ease;
-}
-
-.portal-core {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 9999px;
-  background: #ffffff;
-  box-shadow:
-    0 0 22px rgba(255, 255, 255, 0.95),
-    0 0 72px rgba(255, 255, 255, 0.42);
-  animation: portal-core-pulse 1.5s ease-in-out infinite;
-}
-
-.is-warping .portal-core {
-  scale: 2.8;
-  opacity: 0;
-  transition: scale 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
-}
-
-.portal-flash {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.95), transparent 34%);
-  opacity: 0;
-  scale: 0.4;
-  pointer-events: none;
-}
-
-.is-warping .portal-flash {
-  animation: portal-flash 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.portal-frame {
-  position: relative;
-  z-index: 1;
+.cli-success {
   display: flex;
-  width: min(100%, 78rem);
-  min-height: min(74vh, 40rem);
   flex-direction: column;
-  justify-content: space-between;
-  padding: 1.5rem 1.25rem;
-}
-
-.portal-status {
-  display: flex;
   align-items: center;
-  gap: 0.625rem;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9px;
-  line-height: 1;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.58);
-  animation: portal-status-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  padding: 3rem 1rem;
+  text-align: center;
 }
 
-.portal-status-dot {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 9999px;
-  background: #ffffff;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
-  animation: portal-dot 1.4s ease-in-out infinite;
-}
-
-.portal-status-line {
-  height: 1px;
-  flex: 1;
-  max-width: 5rem;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.28), transparent);
-}
-
-.portal-status-code {
-  color: rgba(255, 255, 255, 0.34);
-}
-
-.portal-identity {
-  margin-top: auto;
-  margin-bottom: auto;
-  padding: 3.5rem 0;
-}
-
-.portal-alias {
+.cli-success-icon {
+  width: 48px;
+  height: 48px;
+  background: #39db77;
+  border-radius: 50%;
   margin-bottom: 1rem;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  line-height: 1;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.42);
-  animation: portal-status-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-}
-
-.portal-name {
-  font-size: clamp(2.5rem, 8.5vw, 6.75rem);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.055em;
-  text-transform: uppercase;
-  white-space: pre-wrap;
-}
-
-.portal-role {
-  margin-top: 1.25rem;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: clamp(0.62rem, 1.5vw, 0.82rem);
-  line-height: 1.7;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
-  white-space: pre-wrap;
-}
-
-.portal-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.portal-word-space {
-  white-space: pre;
-}
-
-.portal-char {
-  display: inline-block;
-  transform-origin: 50% 72%;
-  opacity: 0;
-  transform: scale(0.42) translateY(0.16em);
-  will-change: opacity, filter, transform, text-shadow;
-}
-
-.portal-char.is-visible {
-  animation: portal-char-pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.portal-name .portal-char,
-.portal-role .portal-char {
-  text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.16),
-    0 2px 0 rgba(255, 255, 255, 0.06),
-    0 14px 30px rgba(0, 0, 0, 0.95);
-}
-
-.portal-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding-top: 0.5rem;
-  padding-bottom: 0.75rem;
-}
-
-.portal-pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-  padding: 0 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 0.375rem;
-  background: rgba(255, 255, 255, 0.025);
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.72);
-  opacity: 0;
-  transform: scale(0.72) translateY(10px);
-  transform-origin: 50% 60%;
-  will-change: transform, opacity;
-}
-
-.portal-pill.is-visible {
-  animation: portal-pill-pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.portal-footer {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9px;
-  line-height: 1;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.3);
-  animation: portal-status-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+  justify-content: center;
 }
 
-.portal-footer-rule {
-  height: 1px;
-  flex: 1;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.18), transparent);
+.cli-success-text {
+  color: #c5c5c5;
+  font-size: 14px;
 }
 
-@keyframes portal-ring-open {
-  0% {
-    scale: 0;
-    opacity: 0;
-  }
-
-  100% {
-    scale: 1;
-    opacity: 0.72;
-  }
+.cli-continue-btn {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: #39db77;
+  border: none;
+  border-radius: 4px;
+  color: #000;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
 }
 
-@keyframes portal-ring-spin {
-  to {
-    rotate: 360deg;
-  }
+.cli-continue-btn:hover {
+  background: #2fcc6a;
 }
 
-@keyframes portal-arc-spin {
-  to {
-    rotate: 360deg;
-  }
+.cli-unknown {
+  color: #ff5f5f;
+  font-size: 12px;
 }
 
-@keyframes portal-core-pulse {
-  0%,
-  100% {
-    scale: 1;
-    opacity: 0.88;
-  }
-
-  50% {
-    scale: 1.18;
-    opacity: 1;
-  }
+/* Scrollbar */
+.cli-output::-webkit-scrollbar {
+  width: 6px;
 }
 
-@keyframes portal-flash {
-  0% {
-    opacity: 0;
-    scale: 0.35;
-  }
-
-  22% {
-    opacity: 1;
-    scale: 1;
-  }
-
-  100% {
-    opacity: 0;
-    scale: 1.9;
-  }
+.cli-output::-webkit-scrollbar-track {
+  background: #1e1e1e;
 }
 
-@keyframes portal-sweep {
-  0% {
-    transform: translateX(-120%);
-  }
-
-  100% {
-    transform: translateX(120%);
-  }
+.cli-output::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 3px;
 }
 
-@keyframes portal-status-in {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Focus styles */
+.cli-input:focus {
+  outline: none;
+  border-color: #39db77;
 }
 
-@keyframes portal-dot {
-  0%,
-  100% {
-    opacity: 0.45;
-    scale: 0.85;
-  }
-
-  50% {
-    opacity: 1;
-    scale: 1.15;
-  }
-}
-
-@keyframes portal-char-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.42) translateY(0.16em);
-    filter: blur(3px) brightness(2);
-    text-shadow:
-      0 0 22px rgba(255, 255, 255, 1),
-      0 0 48px rgba(255, 255, 255, 0.6);
-  }
-
-  48% {
-    opacity: 1;
-    transform: scale(1.14) translateY(0);
-    filter: blur(0) brightness(1.45);
-    text-shadow:
-      0 0 14px rgba(255, 255, 255, 0.9),
-      0 0 34px rgba(255, 255, 255, 0.38);
-  }
-
-  72% {
-    transform: scale(0.97);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: blur(0) brightness(1);
-    text-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.16),
-      0 2px 0 rgba(255, 255, 255, 0.06),
-      0 14px 30px rgba(0, 0, 0, 0.95);
-  }
-}
-
-@keyframes portal-pill-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.72) translateY(10px);
-  }
-
-  55% {
-    opacity: 1;
-    transform: scale(1.06) translateY(0);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@media (max-width: 640px) {
-  .portal-frame {
-    padding: 1.1rem 1rem;
-  }
-
-  .portal-identity {
-    padding: 2.5rem 0;
-  }
-
-  .portal-name {
-    font-size: clamp(2.1rem, 12vw, 4rem);
-  }
+/* Animation for cursor blink */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
 }
 </style>

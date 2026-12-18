@@ -46,6 +46,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://matiaslance.github.io',
+      contactApiToken: process.env.CONTACT_API_TOKEN,
     },
   },
 
