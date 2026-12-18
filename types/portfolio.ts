@@ -61,10 +61,10 @@ export interface HeroContent {
   eyebrow: string
   headline: string
   headlineAccent: string
-  description: string
+  role: string
+  differentiator: string
   primaryCta: LinkAction
   secondaryCta: LinkAction
-  note: string
   snapshot: {
     label: string
     rows: Array<{ label: string; value: string }>
@@ -186,11 +186,6 @@ export interface TechCategory {
   label: string
   description: string
   icon: TechIconName
-  items: string[]
-}
-
-export interface StackNote {
-  label: string
   items: string[]
 }
 

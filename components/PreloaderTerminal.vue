@@ -1,97 +1,114 @@
 <template>
-  <Teleport to="body">
-    <div
-      v-if="visible"
-      class="preloader-terminal"
-      :class="{ 'is-exiting': exiting, 'is-reduced': reducedMotion }"
-      role="status"
-      aria-live="polite"
-      aria-label="Terminal preloader. Click or press any key to skip."
-      @click="onSkip"
-    >
-      <!-- Ambient matrix rain -->
-      <div v-if="!reducedMotion" class="matrix-rain" aria-hidden="true">
-        <span
-          v-for="column in matrixColumns"
-          :key="column.id"
-          class="matrix-column"
-          :style="column.style"
-        >{{ column.chars }}</span>
+  <div
+    v-if="visible"
+    class="preloader-terminal"
+    :class="{ 'is-exiting': exiting, 'is-reduced': reducedMotion }"
+    role="status"
+    aria-live="polite"
+    aria-label="Terminal preloader. Click or press any key to skip."
+    @click="onSkip"
+  >
+    <!-- Ambient matrix rain -->
+    <div v-if="!reducedMotion" class="matrix-rain" aria-hidden="true">
+      <span
+        v-for="column in matrixColumns"
+        :key="column.id"
+        class="matrix-column"
+        :style="column.style"
+      >{{ column.chars }}</span>
+    </div>
+
+    <!-- CRT scanline + vignette are ::before / ::after on the root -->
+    <div class="terminal-main" aria-hidden="true">
+      <div class="terminal-chrome">
+        <span class="chrome-dots" aria-hidden="true">
+          <span class="chrome-dot chrome-dot-red"></span>
+          <span class="chrome-dot chrome-dot-amber"></span>
+          <span class="chrome-dot chrome-dot-green"></span>
+        </span>
+        <span class="chrome-title">guest@portfolio — zsh</span>
+        <span class="chrome-hint">click or press any key to skip</span>
       </div>
 
-      <!-- CRT scanline + vignette are ::before / ::after on the root -->
-      <div class="terminal-main" aria-hidden="true">
-        <div class="terminal-chrome">
-          <span class="chrome-dots" aria-hidden="true">
-            <span class="chrome-dot chrome-dot-red"></span>
-            <span class="chrome-dot chrome-dot-amber"></span>
-            <span class="chrome-dot chrome-dot-green"></span>
-          </span>
-          <span class="chrome-title">guest@portfolio — zsh</span>
-          <span class="chrome-hint">click or press any key to skip</span>
-        </div>
+      <div class="terminal-body">
+        <div class="terminal-output">
+          <div class="terminal-line command-line">
+            <span class="terminal-prompt">{{ PROMPT }}</span>
+            <span class="typed-command">{{ typedCommand }}</span>
+            <span class="block-cursor" aria-hidden="true">█</span>
+          </div>
 
-        <div class="terminal-body">
-          <div class="terminal-output">
-            <div class="terminal-line command-line">
-              <span class="terminal-prompt">{{ PROMPT }}</span>
-              <span class="typed-command">{{ typedCommand }}</span>
-              <span class="block-cursor" aria-hidden="true">█</span>
+          <div v-if="greetingVisible" class="terminal-line output-line">
+            <span class="line-text">{{ GREETING }}</span>
+          </div>
+
+          <template v-for="line in loadingLines" :key="line.id">
+            <div v-if="line.visible" class="terminal-line loading-line">
+              <span class="badge" :class="line.status === 'ok' ? 'badge-ok' : 'badge-spinner'">
+                <span class="badge-bracket">[</span>
+                <span class="badge-state">{{ line.status === 'ok' ? 'OK' : (reducedMotion ? '..' : spinnerChar) }}</span>
+                <span class="badge-bracket">]</span>
+              </span>
+              <span class="line-text">{{ line.text }}</span>
+              <span v-if="line.status === 'ok'" class="inline-progress">{{ progressString(line.progress) }}</span>
+              <span v-if="line.showCheck" class="progress-check" aria-hidden="true">✓</span>
+              <span
+                v-if="line.sweep && !reducedMotion"
+                :key="line.sweepId"
+                class="scan-sweep"
+                aria-hidden="true"
+              ></span>
             </div>
+          </template>
 
-            <div v-if="greetingVisible" class="terminal-line output-line">
-              <span class="line-text">{{ GREETING }}</span>
-            </div>
-
-            <template v-for="line in loadingLines" :key="line.id">
-              <div v-if="line.visible" class="terminal-line loading-line">
-                <span class="badge" :class="line.status === 'ok' ? 'badge-ok' : 'badge-spinner'">
-                  <span class="badge-bracket">[</span>
-                  <span class="badge-state">{{ line.status === 'ok' ? 'OK' : (reducedMotion ? '..' : spinnerChar) }}</span>
-                  <span class="badge-bracket">]</span>
-                </span>
-                <span class="line-text">{{ line.text }}</span>
-                <span v-if="line.status === 'ok'" class="inline-progress">{{ progressString(line.progress) }}</span>
-                <span v-if="line.showCheck" class="progress-check" aria-hidden="true">✓</span>
-                <span
-                  v-if="line.sweep && !reducedMotion"
-                  :key="line.sweepId"
-                  class="scan-sweep"
-                  aria-hidden="true"
-                ></span>
-              </div>
-            </template>
-
-            <div v-if="readyVisible" class="terminal-line ready-line">
-              <span class="ready-check" aria-hidden="true">✓</span>
-              <span class="ready-text">{{ READY }}</span>
-              <span v-if="!reducedMotion" class="ready-ring" aria-hidden="true"></span>
-            </div>
+          <div v-if="readyVisible" class="terminal-line ready-line">
+            <span class="ready-check" aria-hidden="true">✓</span>
+            <span class="ready-text">{{ READY }}</span>
+            <span v-if="!reducedMotion" class="ready-ring" aria-hidden="true"></span>
           </div>
         </div>
-
-        <div v-if="!reducedMotion" class="terminal-ticker" aria-hidden="true">
-          <span class="ticker-label">sys:</span>
-          <span class="ticker-value">{{ tickerPercent }}%</span>
-          <span class="ticker-bars">{{ tickerBars }}</span>
-        </div>
-
-        <div v-if="!reducedMotion" class="terminal-hint" aria-hidden="true">
-          click or press any key to skip
-        </div>
       </div>
 
-      <!-- Exit stub: shred into horizontal strips -->
-      <div v-if="exiting" class="shred-layer" aria-hidden="true">
-        <div
-          v-for="n in STRIP_COUNT"
-          :key="n"
-          class="shred-strip"
-          :style="stripStyle(n - 1)"
-        ></div>
+      <div v-if="!reducedMotion" class="terminal-ticker" aria-hidden="true">
+        <span class="ticker-label">sys:</span>
+        <span class="ticker-value">{{ tickerPercent }}%</span>
+        <span class="ticker-bars">{{ tickerBars }}</span>
+      </div>
+
+      <div v-if="!reducedMotion" class="terminal-hint" aria-hidden="true">
+        click or press any key to skip
       </div>
     </div>
-  </Teleport>
+
+    <!-- Exit: electric lightning burst -->
+    <div v-if="exiting" class="lightning-exit" aria-hidden="true">
+      <div class="lightning-flash"></div>
+
+      <svg
+        class="lightning-bolts"
+        viewBox="0 0 1000 1000"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <polyline
+          v-for="bolt in lightningBolts"
+          :key="bolt.id"
+          :points="bolt.points"
+          :stroke-width="bolt.width"
+          class="lightning-bolt"
+          :style="{
+            '--bolt-delay': bolt.delay,
+            '--bolt-duration': bolt.duration,
+            '--bolt-opacity': bolt.opacity,
+          }"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -99,16 +116,16 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { SPEED, usePreloader } from '~/composables/usePreloader'
 
 /**
- * CLI terminal preloader — implemented Step 2 (greeting + fake loading).
+ * CLI terminal preloader — greeting + fake loading + lightning exit.
  *
  * Tunables:
  * - SPEED in composables/usePreloader.ts scales the entire sequence.
  * - TYPING_SPEED / TYPE_JITTER control character-by-character typing.
- * - STRIP_COUNT controls the exit "shred" strip count (12–20).
+ * - BOLT_COUNT controls lightning bolts during exit.
  */
 const TYPING_SPEED = 55
 const TYPE_JITTER = 22
-const STRIP_COUNT = 16
+const BOLT_COUNT = 9
 const SPEED_VALUE = Math.max(0.1, SPEED)
 
 const COMMAND = './greet --user'
@@ -137,6 +154,15 @@ interface MatrixColumn {
   style: Record<string, string>
 }
 
+interface LightningBolt {
+  id: number
+  points: string
+  width: number
+  delay: string
+  duration: string
+  opacity: number
+}
+
 const { visible, hide, markSeen } = usePreloader()
 
 const reducedMotion = ref(false)
@@ -162,6 +188,7 @@ const tickerBars = computed(() => {
 })
 
 const matrixColumns = ref<MatrixColumn[]>([])
+const lightningBolts = ref<LightningBolt[]>([])
 
 // ---- Cancellable timers -----------------------------------------------------
 const timers = new Map<number, () => void>()
@@ -232,23 +259,48 @@ function buildMatrix() {
   })
 }
 
+function buildLightningBolts() {
+  const bolts: LightningBolt[] = []
+
+  for (let i = 0; i < BOLT_COUNT; i++) {
+    const startX = Math.random() * 1000
+    const startY = Math.random() * 160
+    const endX = startX + (Math.random() - 0.5) * 560
+    const endY = 820 + Math.random() * 200
+
+    const segments = 7 + Math.floor(Math.random() * 5)
+    const pts: Array<{ x: number; y: number }> = [{ x: startX, y: startY }]
+
+    for (let s = 1; s < segments; s++) {
+      const t = s / segments
+      const baseX = startX + (endX - startX) * t
+      const baseY = startY + (endY - startY) * t
+      const jitter = 55 + Math.random() * 70
+      pts.push({
+        x: baseX + (Math.random() - 0.5) * jitter,
+        y: baseY + (Math.random() - 0.5) * jitter * 0.55,
+      })
+    }
+    pts.push({ x: endX, y: endY })
+
+    bolts.push({
+      id: i,
+      points: pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '),
+      width: 1.4 + Math.random() * 2.4,
+      delay: `${(Math.random() * 0.18).toFixed(2)}s`,
+      duration: `${(0.48 + Math.random() * 0.32).toFixed(2)}s`,
+      opacity: Number((0.68 + Math.random() * 0.32).toFixed(2)),
+    })
+  }
+
+  lightningBolts.value = bolts
+}
+
 // ---- Rendering helpers ------------------------------------------------------
 function progressString(progress: number) {
   const total = 10
   const filled = Math.max(0, Math.min(total, Math.round((progress / 100) * total)))
   return '█'.repeat(filled) + '░'.repeat(total - filled)
-}
-
-function stripStyle(index: number): Record<string, string> {
-  const height = 100 / STRIP_COUNT
-  return {
-    top: `${(index * height).toFixed(3)}%`,
-    height: `${Math.min(100, height + 0.15).toFixed(3)}%`,
-    animationDelay: `${index * 18}ms`,
-    '--rot': `${(index % 2 === 0 ? -1 : 1) * (2 + (index % 5))}deg`,
-    '--fall': `${28 + (index % 4) * 12}vh`,
-    '--drift': `${(index % 2 === 0 ? -1 : 1) * (2 + (index % 3) * 3)}vw`,
-  }
 }
 
 // ---- Sequence ---------------------------------------------------------------
@@ -322,14 +374,22 @@ async function runSequence() {
   startExit()
 }
 
-// ---- Exit stub --------------------------------------------------------------
+// ---- Exit: lightning burst --------------------------------------------------
 function restoreBody() {
   if (!bodyLocked || typeof document === 'undefined') return
   document.body.style.overflow = previousBodyOverflow
   bodyLocked = false
 }
 
+function clearDocumentState() {
+  if (typeof document === 'undefined') return
+  const root = document.documentElement
+  root.removeAttribute('data-preloader-exiting')
+  root.removeAttribute('data-preloader-pending')
+}
+
 function finishExit() {
+  clearDocumentState()
   restoreBody()
   hide()
 }
@@ -338,11 +398,19 @@ function startExit() {
   if (exiting.value || !visible.value) return
 
   exiting.value = true
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-preloader-exiting', '')
+  }
+
   markSeen()
   cancelled = true
   clearTimers()
 
-  const delay = reducedMotion.value ? 180 : 1050
+  if (!reducedMotion.value) {
+    buildLightningBolts()
+  }
+
+  const delay = reducedMotion.value ? 180 : 940
   exitTimer = window.setTimeout(() => {
     exitTimer = null
     finishExit()
@@ -356,7 +424,12 @@ function onSkip() {
 onMounted(() => {
   reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  if (!visible.value) return
+  const pending = document.documentElement.hasAttribute('data-preloader-pending')
+
+  if (!visible.value || !pending) {
+    visible.value = false
+    return
+  }
 
   previousBodyOverflow = document.body.style.overflow
   document.body.style.overflow = 'hidden'
@@ -393,6 +466,7 @@ onBeforeUnmount(() => {
 
   window.removeEventListener('click', onSkip)
   window.removeEventListener('keydown', onSkip)
+  clearDocumentState()
   restoreBody()
 })
 </script>

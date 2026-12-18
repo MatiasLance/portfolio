@@ -14,7 +14,10 @@ export const SPEED = 1
 const STORAGE_KEY = 'portfolio-preloader-seen'
 
 // Module-level state so every usePreloader() call shares the same instance.
-const visible = ref(false)
+// Start visible so the preloader markup is rendered during SSR and can paint
+// immediately. The inline boot script hides it before paint when already seen,
+// and the component unmounts it after hydration in that case.
+const visible = ref(true)
 const alreadySeen = ref(false)
 const forced = ref(false)
 
@@ -35,8 +38,6 @@ function init() {
   } catch {
     alreadySeen.value = false
   }
-
-  visible.value = forced.value || !alreadySeen.value
 }
 
 export function usePreloader() {

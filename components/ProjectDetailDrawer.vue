@@ -95,8 +95,31 @@ async function goToContact() {
 
           <div class="flex-1 overflow-y-auto overscroll-contain">
             <div class="px-5 py-6 sm:px-7 sm:py-8">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="pill">{{ categoryLabel }}</span>
+              <div class="relative h-48 sm:h-64 md:h-[400px] bg-surface/50 overflow-hidden rounded-t-lg border-b border-line flex items-center justify-center">
+                <div class="absolute inset-0">
+                  <div
+                    class="absolute inset-0 bg-gradient-to-br from-surface/30 via-surface/20 to-surface/30"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div
+                  class="relative flex flex-col items-center justify-center gap-2 pointer-events-none"
+                >
+                  <span
+                    class="text-5xl font-semibold text-white/20 tracking-widest"
+                  >
+                    {{ project.preview.monogram }}
+                  </span>
+                  <p class="text-[11px] text-neutral-500 uppercase tracking-[0.18em]">
+                    {{ project.eyebrow || 'Case study' }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center gap-2">
+                <span class="pill uppercase tracking-[0.14em] text-neutral-500">
+                  {{ categoryLabel }}
+                </span>
                 <span
                   class="pill uppercase tracking-[0.14em]"
                   :class="project.status === 'In Progress' ? 'border-white/30 text-neutral-300' : ''"
@@ -110,8 +133,12 @@ async function goToContact() {
                 </span>
               </div>
 
-              <p class="mt-4 text-[15px] leading-relaxed text-neutral-300">
-                {{ project.summary }}
+              <h1 class="mt-2 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
+                {{ project.name }}
+              </h1>
+
+              <p class="mt-3 text-[15px] leading-relaxed text-neutral-300">
+                {{ project.overview }}
               </p>
 
               <div class="mt-6 grid gap-3 sm:grid-cols-2">
@@ -130,10 +157,7 @@ async function goToContact() {
                     Client / context
                   </p>
                   <p class="mt-2 text-sm font-medium text-neutral-200">{{ project.client }}</p>
-                  <p
-                    v-if="project.context"
-                    class="mt-1 text-[11px] leading-relaxed text-neutral-500"
-                  >
+                  <p v-if="project.context" class="mt-1 text-[11px] leading-relaxed text-neutral-500">
                     {{ project.context }}
                   </p>
                   <a
@@ -150,54 +174,64 @@ async function goToContact() {
                 </div>
               </div>
 
-              <div class="mt-8 space-y-7">
-                <section>
-                  <h3 class="flex items-center gap-3 text-sm font-semibold text-white">
-                    <span class="font-mono text-[9px] text-neutral-600">01</span>
-                    Business challenge
-                  </h3>
-                  <p class="mt-2.5 text-[13.5px] leading-relaxed text-neutral-400">
-                    {{ project.challenge }}
-                  </p>
-                </section>
+              <section class="mt-8">
+                <h3 class="flex items-center gap-3 text-sm font-semibold text-white">
+                  <span class="font-mono text-[9px] text-neutral-600">01</span>
+                  Business challenge
+                </h3>
+                <p class="mt-2.5 text-[13.5px] leading-relaxed text-neutral-400">
+                  {{ project.challenge }}
+                </p>
+              </section>
 
-                <section>
-                  <h3 class="flex items-center gap-3 text-sm font-semibold text-white">
-                    <span class="font-mono text-[9px] text-neutral-600">02</span>
-                    Delivered solution
-                  </h3>
-                  <p class="mt-2.5 text-[13.5px] leading-relaxed text-neutral-400">
-                    {{ project.solution }}
-                  </p>
-                </section>
-              </div>
+              <section class="mt-8">
+                <h3 class="flex items-center gap-3 text-sm font-semibold text-white">
+                  <span class="font-mono text-[9px] text-neutral-600">02</span>
+                  Your role
+                </h3>
+                <p class="mt-2.5 text-[13.5px] leading-relaxed text-neutral-400">
+                  {{ project.role }}
+                </p>
+              </section>
 
               <section class="mt-8">
                 <h3 class="flex items-center gap-3 text-sm font-semibold text-white">
                   <span class="font-mono text-[9px] text-neutral-600">03</span>
-                  Architecture breakdown
+                  Process highlights
                 </h3>
+                <p class="mt-2.5 text-[13.5px] leading-relaxed text-neutral-400">
+                  {{ project.process }}
+                </p>
+              </section>
 
-                <ol class="mt-4 space-y-2.5">
-                  <li
-                    v-for="(layer, index) in project.architecture"
-                    :key="layer.label"
-                    class="flex gap-3.5 rounded-xl border border-line bg-surface/30 p-4"
-                  >
-                    <span
-                      class="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-line bg-white/[0.03] font-mono text-[9px] text-white/80"
-                      aria-hidden="true"
-                    >
-                      {{ String(index + 1).padStart(2, '0') }}
-                    </span>
-                    <div class="min-w-0">
-                      <p class="text-[12px] font-semibold text-neutral-200">{{ layer.label }}</p>
-                      <p class="mt-1 text-[12px] leading-relaxed text-neutral-500">
-                        {{ layer.detail }}
-                      </p>
-                    </div>
-                  </li>
-                </ol>
+              <section class="mt-8">
+                <h3 class="flex items-center gap-3 text-sm font-semibold text-white">
+                  <span class="font-mono text-[9px] text-neutral-600">04</span>
+                  Key decisions / tradeoffs
+                </h3>
+                <p class="mt-2.5 text-[13.5px] leading-relaxed text-neutral-400">
+                  {{ project.tradeoffs }}
+                </p>
+              </section>
+
+              <section class="mt-8">
+                <h3 class="flex items-center gap-3 text-sm font-semibold text-white">
+                  <span class="font-mono text-[9px] text-neutral-600">05</span>
+                  Results
+                </h3>
+                <p class="mt-2.5 text-[13.5px] leading-relaxed text-neutral-400">
+                  {{ project.result }}
+                </p>
+              </section>
+
+              <section v-if="project.reflection" class="mt-8">
+                <h3 class="flex items-center gap-3 text-sm font-semibold text-white">
+                  <span class="font-mono text-[9px] text-neutral-600">06</span>
+                  Reflection
+                </h3>
+                <p class="mt-2.5 text-[13.5px] leading-relaxed text-neutral-400">
+                  {{ project.reflection }}
+                </p>
               </section>
 
               <section class="mt-8">
@@ -214,25 +248,23 @@ async function goToContact() {
                 </ul>
               </section>
 
-              <div class="mt-8 grid gap-6 sm:grid-cols-2">
-                <section>
-                  <h3 class="text-sm font-semibold text-white">Integrations</h3>
-                  <div class="mt-3 flex flex-wrap gap-1.5">
-                    <span v-for="integration in project.integrations" :key="integration" class="pill">
-                      {{ integration }}
-                    </span>
-                  </div>
-                </section>
+              <section v-if="project.integrations.length > 0" class="mt-8">
+                <h3 class="text-sm font-semibold text-white">Integrations</h3>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span v-for="integration in project.integrations" :key="integration" class="pill">
+                    {{ integration }}
+                  </span>
+                </div>
+              </section>
 
-                <section>
-                  <h3 class="text-sm font-semibold text-white">Stack</h3>
-                  <div class="mt-3 flex flex-wrap gap-1.5">
-                    <span v-for="technology in project.stack" :key="technology" class="pill">
-                      {{ technology }}
-                    </span>
-                  </div>
-                </section>
-              </div>
+              <section>
+                <h3 class="text-sm font-semibold text-white">Stack</h3>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span v-for="technology in project.stack" :key="technology" class="pill">
+                    {{ technology }}
+                  </span>
+                </div>
+              </section>
 
               <section v-if="project.links.length > 0" class="mt-8">
                 <h3 class="text-sm font-semibold text-white">Live platforms</h3>
@@ -260,7 +292,7 @@ async function goToContact() {
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p class="text-[11px] leading-relaxed text-neutral-500">
                 Need a similar outcome?
-                <span class="text-neutral-400">Let’s scope the next build.</span>
+                <span class="text-neutral-400">Let's scope the next build.</span>
               </p>
               <a href="#contact" class="btn-primary shrink-0" @click.prevent="goToContact">
                 Discuss a similar build

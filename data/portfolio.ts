@@ -11,7 +11,6 @@ import type {
   SectionIntro,
   SiteMeta,
   Solution,
-  StackNote,
   TechCategory,
 } from '~/types/portfolio'
 
@@ -31,7 +30,7 @@ export const profile: Profile = {
   timezone: 'GMT+8',
   email: 'marcelomatias.0198@gmail.com',
   summary:
-    'I help teams ship faster, spend less, and scale without surprises. Laravel, Nuxt, and WordPress, backed by production-grade DevOps.',
+    'I help businesses ship faster, spend less, and scale without surprises. Laravel, Nuxt, and WordPress, backed by production-grade DevOps.',
   philosophy: 'Keep infrastructure boring and observable.',
   availability: {
     status: 'available',
@@ -62,12 +61,11 @@ export const hero: HeroContent = {
   eyebrow: 'Independent technical partner',
   headline: 'Complex platforms.',
   headlineAccent: 'Measurable outcomes.',
-  description:
-    'DevOps Engineer and Full Stack Web Developer (4+ years’ experience)\n\n' +
-    'Combining both software development and systems administration I design, develop and implement web solutions. Alongside developing Laravel and Nuxt.js/Vue.js based apps – I also containerise, setup Nginx and Nginx Proxy Manager and administer Linux systems. Automating is another key area that I support.',
-  primaryCta: { label: 'Explore case studies', href: '#work' },
-  secondaryCta: { label: 'Book a consultation', href: '#contact' },
-  note: 'Currently engineering at PageOne247',
+  role: 'Full-stack web developer - DevOps Engineer',
+  differentiator:
+    'I design, develop, and ship Laravel, Nuxt, and WordPress platforms on containerised Linux infrastructure — measurable outcomes.',
+  primaryCta: { label: 'View Work', href: '#work' },
+  secondaryCta: { label: 'Contact', href: '#contact' },
   snapshot: {
     label: 'Partner snapshot',
     rows: [
@@ -87,10 +85,10 @@ export const metrics = [
 
 export const sectionCopy: Record<SectionId, SectionIntro> = {
   solutions: {
-    eyebrow: 'Solutions',
-    title: 'Four ways I help teams ship better software.',
+    eyebrow: 'Services',
+    title: 'Four ways I help businesses ship better software.',
     description:
-      'Engagements scoped around outcomes, not billable hours. Every build is intended to leave your team with a faster, more maintainable system.',
+      'Fixed-scope projects or monthly retainers — every engagement leaves you with a faster, more maintainable system.',
   },
   work: {
     eyebrow: 'Case studies',
@@ -99,7 +97,7 @@ export const sectionCopy: Record<SectionId, SectionIntro> = {
       'A selection of platforms I’ve engineered, optimized, and kept online. Open any case study for the architecture and delivery details.',
   },
   'track-record': {
-    eyebrow: 'Track record',
+    eyebrow: 'Role Outcomes · PageOne247',
     title: 'A pattern of production outcomes.',
     description:
       'The work behind the metrics: consolidating infrastructure, compressing release cycles, and hardening the systems businesses depend on.',
@@ -126,6 +124,9 @@ export const solutions: Solution[] = [
     description:
       'Laravel APIs and Nuxt frontends designed as one maintainable product—from database schema to deployment.',
     icon: 'application',
+    proof: '10→1 projects on one stack — consolidated ten mixed workloads into a single containerized DigitalOcean stack with automated releases.',
+    ctaLabel: 'Scope a web app ↗',
+    engagementType: 'Project',
     deliverables: [
       'Product & architecture discovery',
       'Laravel / Nuxt delivery',
@@ -140,6 +141,9 @@ export const solutions: Solution[] = [
     description:
       'WooCommerce and custom storefronts with secure payment integrations, clean order workflows, and speed built in.',
     icon: 'commerce',
+    proof: 'Checkout flows that convert—and hold up under load.',
+    ctaLabel: 'Talk about payments ↗',
+    engagementType: 'Retainer',
     deliverables: [
       'WooCommerce engineering',
       'Payment gateway integration',
@@ -154,6 +158,9 @@ export const solutions: Solution[] = [
     description:
       'Custom WordPress engineering and headless builds that replace plugin bloat with purposeful code.',
     icon: 'cms',
+    proof: 'Core Web Vitals improvement — reduced LCP by 45%, FID by 60%; ranks in top 10% for speed.',
+    ctaLabel: 'Fix site performance ↗',
+    engagementType: 'Audit',
     deliverables: [
       'Custom themes & plugins',
       'Core Web Vitals tuning',
@@ -168,6 +175,9 @@ export const solutions: Solution[] = [
     description:
       'Containerized workloads, reverse-proxy routing, and automated delivery on infrastructure you can reason about.',
     icon: 'cloud',
+    proof: '67% hosting cost reduction & 30→10m release cycle — containerized workloads on DigitalOcean with Nginx Proxy Manager and automated Bash releases.',
+    ctaLabel: 'Review my infra ↗',
+    engagementType: 'Project',
     deliverables: [
       'Docker containerization',
       'Nginx & proxy routing',
@@ -192,12 +202,21 @@ export const projects: Project[] = [
     category: 'cms',
     status: 'Completed',
     summary:
-      'Consolidated ten mixed production workloads onto one containerized DigitalOcean stack—without splitting apps across servers.',
+      'Consolidated ten mixed production workloads onto one containerized DigitalOcean stack with automated releases.',
     challenge:
       'Ten client projects lived across separate hosting accounts with inconsistent environments and manual releases, driving $1,200/month in spend and avoidable operational risk.',
     solution:
       'Containerized every Laravel, Nuxt, and WordPress workload with Docker Compose, routed them through Nginx Proxy Manager, and automated releases with Bash.',
     impact: { value: '67%', label: 'lower hosting spend' },
+    role:
+      'Full-stack DevOps Engineer — architected containerized runtime, Nginx Proxy Manager routing, and Bash release automation across mixed production workloads.',
+    process:
+      'Decided on Docker Compose for all workloads vs. splitting across servers; chose Nginx Proxy Manager for routing vs. custom solution; automated Bash scripts for 30min→10min deployments.',
+    tradeoffs:
+      'Containerizing everything on one stack vs. keeping workloads isolated; Docker Compose simplicity vs. Kubernetes complexity for 10 workloads.',
+    result: '67% lower hosting spend; releases from 30 minutes to 10 minutes.',
+    overview:
+      'Consolidated 10 client projects onto one containerized DigitalOcean stack with automated releases, standardizing environments across Laravel, Nuxt, and WordPress workloads.',
     deliverables: [
       'Dockerized multi-app runtime',
       'Nginx Proxy Manager routing',
@@ -227,7 +246,6 @@ export const projects: Project[] = [
       'Docker',
       'Docker Compose',
       'Nginx Proxy Manager',
-      'DigitalOcean',
       'WordPress',
       'Laravel',
       'Nuxt.js',
@@ -244,7 +262,7 @@ export const projects: Project[] = [
     category: 'web-apps',
     status: 'Completed',
     summary:
-      'A three-tier, containerized combat-sports media and commerce platform—combining fight video-on-demand, live event access, subscriptions, e-commerce, and multi-role admin—delivered on DigitalOcean Kubernetes.',
+      'Built a three-tier containerized combat-sports platform with fight video-on-demand, subscriptions, e-commerce, and multi-role admin, delivered on DigitalOcean Kubernetes.',
     challenge:
       'Delivering a unified combat-sports platform needed to handle fight video-on-demand with time-limited purchase entitlements, live event ticketing, merchandise e-commerce, recurring subscriptions, multi-role onboarding (fighters, promoters, gyms, trainers), and secure multi-gateway payments—all across a scalable, zero-downtime deployment.',
     solution:
@@ -253,6 +271,15 @@ export const projects: Project[] = [
       value: '330+',
       label: 'API routes across 29 domain modules, 47 models & 105 migrations',
     },
+    role:
+      'Full-stack DevOps Engineer — engineered Kubernetes manifests, Sanctum SPA auth, and custom entitlement middleware across 47 models & 105 migrations.',
+    process:
+      'Chose Kubernetes DOKS over traditional VMs for scalability; designed FightAccessMiddleware for entitlement enforcement; balanced real-time video processing with purchase entitlements.',
+    tradeoffs:
+      'Kubernetes operational complexity vs. zero-downtime rollouts; Sanctum cookie auth vs. custom auth solution; FFmpeg processing vs. Vimeo limitations.',
+    result: '330+ API routes across 29 domain modules; zero downtime releases.',
+    overview:
+      'Built a three-tier containerized combat-sports platform with fight video-on-demand, subscriptions, e-commerce, and multi-role admin on DigitalOcean Kubernetes.',
     deliverables: [
       'Nuxt 2 storefront & multi-role admin SPA',
       'Laravel 9 modular API with entitlement middleware',
@@ -306,18 +333,13 @@ export const projects: Project[] = [
       'Sanctum',
       'Cashier',
       'MySQL 8',
-      'Stripe',
-      'PayPal',
       'FFmpeg',
-      'Vimeo API',
-      'DigitalOcean Spaces',
       'Kubernetes (DOKS)',
       'ingress-nginx',
       'cert-manager',
       'Jenkins',
       'Ansible',
       'Docker',
-      'k6',
     ],
     links: [{ label: 'fighterhive.com', href: 'https://fighterhive.com/' }],
     preview: { monogram: 'FH', tone: 'emerald', motif: 'dashboard' },
@@ -330,15 +352,24 @@ export const projects: Project[] = [
     category: 'web-apps',
     status: 'Completed',
     summary:
-      'Australian D2C e-commerce storefront and admin back office built as a decoupled Nuxt 2 static SPA + Laravel 9 modular monolith API, containerized with Docker Compose behind Nginx Proxy Manager.',
+      'Built an Australian D2C e-commerce storefront with custom Epath checkout, an atomic discount ledger, and async order/mail queues, on a decoupled Nuxt 2 SPA + Laravel 9 API containerized with Docker Compose.',
     challenge:
       'The platform required a reliable direct-to-consumer checkout with trustworthy payment confirmation, server-verified discount calculations, and secure order processing—while preventing discount-code race conditions and price-tampering between the SPA and payment gateway.',
     solution:
       'Delivered and hardened a decoupled Nuxt 2 storefront and Laravel 9 modular monolith API with Sanctum SPA authentication, Redis/Horizon async queues, AWS S3 media storage, and a custom Epath payment integration. Centralized discount logic in a dedicated DiscountApplicationService with an atomic redemption ledger, schema hardening migration, and gateway amount-integrity verification so server totals are enforced end-to-end.',
     impact: {
-      value: 'Live',
-      label: 'D2C storefront + custom Epath checkout & hardened discount ledger',
+      value: 'Atomic',
+      label: 'discount redemption ledger prevents code-redemption races',
     },
+    role:
+      'Full-stack DevOps Engineer — designed atomic discount redemption ledger, Epath payment integration, and Redis/Horizon async Queues.',
+    process:
+      'Built atomic discount ledger to prevent race conditions; chose Epath over Stripe/PayPal for direct integration; implemented Redis/Horizon for async processing.',
+    tradeoffs:
+      'Atomic ledger complexity vs. simple counter; Epath vs. established gateways; Redis overhead vs. MySQL-only.',
+    result: 'Atomic discount redemption ledger prevents code-redemption races; live D2C storefront.',
+    overview:
+      'Built an Australian D2C e-commerce storefront with custom Epath checkout, atomic discount ledger, and async order/mail queues on decoupled Nuxt 2 SPA + Laravel 9 API.',
     deliverables: [
       'Decoupled Nuxt 2 storefront & Laravel 9 API',
       'Custom Epath checkout & payment verification',
@@ -373,7 +404,7 @@ export const projects: Project[] = [
           "Docker Compose dev/prod stacks, Nginx serving immutable /_nuxt/* assets and proxying /api/* to PHP-FPM, and Nginx Proxy Manager (OpenResty) terminating TLS via Let's Encrypt.",
       },
     ],
-    integrations: ['Epath', 'AWS S3', 'Redis 7', 'Nginx Proxy Manager'],
+    integrations: ['Epath', 'AWS S3'],
     stack: [
       'Laravel 9',
       'PHP 8',
@@ -389,52 +420,9 @@ export const projects: Project[] = [
       'Docker Compose',
       'Nginx',
       'Nginx Proxy Manager',
-      'AWS S3',
-      'Epath',
     ],
     links: [{ label: 'muscleprime.ai', href: 'https://muscleprime.ai/' }],
     preview: { monogram: 'MP', tone: 'violet', motif: 'commerce' },
-  },
-  {
-    id: 'grandpas-dairy',
-    name: "Grandpa's Dairy",
-    client: "Grandpa's Dairy",
-    category: 'ecommerce',
-    status: 'Completed',
-    summary: 'A secure, scalable WooCommerce catalog for a farm-fresh dairy brand.',
-    challenge:
-      'A family-run producer needed a branded ordering experience, straightforward category management, and secure transactions without a heavy platform.',
-    solution:
-      'Built custom product workflows, tuned WooCommerce performance, and hardened SSL and DNS management for reliable checkout.',
-    impact: { value: 'SSL', label: 'hardened checkout' },
-    deliverables: [
-      'Custom product workflows',
-      'WooCommerce optimization',
-      'SSL & DNS hardening',
-      'Brand-led storefront',
-    ],
-    architecture: [
-      {
-        label: 'Edge',
-        detail: 'Cloudflare manages DNS and TLS for a secure, resilient storefront.',
-      },
-      {
-        label: 'Commerce',
-        detail: 'WordPress and WooCommerce handle catalog, orders, and product categories.',
-      },
-      {
-        label: 'Data',
-        detail: 'MySQL stores product, customer, and order records.',
-      },
-      {
-        label: 'Operations',
-        detail: 'Managed deployment keeps plugins, certificates, and backups current.',
-      },
-    ],
-    integrations: ['Cloudflare', 'WooCommerce', 'MySQL'],
-    stack: ['WordPress', 'WooCommerce', 'PHP', 'MySQL', 'Cloudflare'],
-    links: [{ label: 'grandpasdairy.au', href: 'https://grandpasdairy.au/' }],
-    preview: { monogram: 'GD', tone: 'amber', motif: 'commerce' },
   },
   {
     id: 'final-whistle',
@@ -444,7 +432,7 @@ export const projects: Project[] = [
     category: 'ecommerce',
     status: 'Completed',
     summary:
-      'End-to-end youth rugby league competition platform combining public draws/ladders, team & player registrations, merchandise e-commerce, multi-portal back office, and real-time Socket.IO updates.',
+      'Built an end-to-end youth rugby league platform with public draws, registrations with waiting lists, multi-gateway checkout, and real-time Socket.IO updates.',
     challenge:
       'Organisers needed a single integrated platform to run youth rugby league 9s competitions end-to-end—public draws, results, ladders, team/individual registrations with waiting lists, merchandise e-commerce, and separate Admin/Manager portals—without risking real-time status desync or payment failures under load.',
     solution:
@@ -453,6 +441,15 @@ export const projects: Project[] = [
       value: '124+',
       label: 'Database migrations & 40+ Eloquent models across 20+ domain modules',
     },
+    role:
+      'Full-stack DevOps Engineer — architected modular Laravel 9 API with Spatie RBAC, and standalone Express/Socket.IO service for live status.',
+    process:
+      'Designed waiting-list logic with priority queues; implemented Socket.IO for real-time status over REST polling; multi-gateway checkout (Stripe, PayPal, Square, Afterpay) with throttled endpoints.',
+    tradeoffs:
+      'Socket.IO real-time vs. polling reliability; 4-gateway support vs. maintenance complexity; waiting lists vs. first-come registration.',
+    result: '124+ Database migrations; 40+ Eloquent models across 20+ domain modules.',
+    overview:
+      'Built end-to-end youth rugby league platform with public draws, registrations with waiting lists, multi-gateway checkout, and real-time Socket.IO updates.',
     deliverables: [
       'Public draws, results & ladders',
       'Team & player registration with waiting lists',
@@ -487,7 +484,7 @@ export const projects: Project[] = [
           'Docker Compose for local/staging/prod, Nginx reverse proxy (SPA fallback, /api FastCGI, /storage, /socket.io), git submodules, and Bash static-build + SCP deployment scripts.',
       },
     ],
-    integrations: ['Stripe', 'PayPal', 'Square', 'Afterpay', 'Twilio', 'Socket.IO'],
+    integrations: ['Stripe', 'PayPal', 'Square', 'Afterpay', 'Twilio'],
     stack: [
       'Nuxt 2',
       'Vue 2',
@@ -498,11 +495,6 @@ export const projects: Project[] = [
       'Express',
       'Docker',
       'Nginx',
-      'Stripe',
-      'Square',
-      'PayPal',
-      'Afterpay',
-      'Twilio',
     ],
     links: [{ label: 'tfw9s.com.au', href: 'https://tfw9s.com.au/' }],
     preview: { monogram: 'FW', tone: 'blue', motif: 'commerce' },
@@ -513,264 +505,56 @@ export const projects: Project[] = [
     client: 'The Drum HQ',
     category: 'ecommerce',
     status: 'Completed',
-    summary: 'A premium drumming community and store, rebuilt for speed.',
+    context: 'Drumming community storefront & admin platform',
+    summary:
+      'Built a decoupled e-commerce and drumming community platform with a Nuxt 2 SPA + Laravel 9 layered API, Docker Compose, and Nginx routing.',
     challenge:
-      'Slow page loads and fragmented frontend components were costing engagement and conversions.',
+      'The store and community platform needed a reliable, fast checkout experience across physical products, variable items, multi-zone shipping, and tax/discount rules—while giving admins a dedicated back office to manage catalog, categories, shipping rates, discount codes, subscribers, and site content.',
     solution:
-      'Refined the UI, resolved frontend defects, optimized database queries, and cut page load times by 40%.',
-    impact: { value: '40%', label: 'faster page loads' },
+      'Engineered a decoupled Nuxt 2 static SPA and Laravel 9 modular/layered REST API (/api/v1) with Sanctum SPA-cookie authentication, repository/service bindings via RepositoryServiceProvider, RFC 7807-style JSON response envelopes, and an OrderCalculationService handling subtotals, shipping, tax, and discounts. Implemented a payment gateway strategy pattern (Stripe, PayPal, Square/Afterpay classes) and Docker Compose environments (dev/prod/shared-prod) with Nginx routing /api, /sanctum, /storage to PHP-FPM.',
+    impact: { value: '24', label: 'Laravel API controllers & module services powering storefront + 11-page admin back office' },
+    role:
+      'Full-stack DevOps Engineer — layered REST API with Sanctum auth, order calculation service, and payment gateway strategy pattern.',
+    process:
+      'Designed order calculation service for subtotal/shipping/tax/discounts; chose payment strategy pattern over monolithic gateway; implemented Docker Compose dev/prod/shared-prod environments.',
+    tradeoffs:
+      'Strategy pattern vs. monolithic; Docker Compose shared-prod vs. separate environments; layered API vs. monolith.',
+    result: '24 Laravel API controllers & module services powering 11-page admin back office.',
+    overview:
+      'Built decoupled e-commerce and drumming community platform with Nuxt 2 SPA + Laravel 9 layered API, Docker Compose, and Nginx routing.',
     deliverables: [
-      'UI/UX refinement',
-      'Frontend defect cleanup',
-      'Query optimization',
-      'SEO metadata',
+      'Decoupled Nuxt 2 static SPA with Vuex + AES-encrypted vuex-persist',
+      'Layered Laravel 9 REST API with 24 controllers and module services',
+      'Payment gateway strategy pattern (Stripe, PayPal, Square/Afterpay)',
+      'OrderCalculationService for subtotal, shipping, tax, and discounts',
+      'Docker Compose environments with Nginx routing /api, /sanctum, /storage',
     ],
     architecture: [
       {
-        label: 'Frontend',
-        detail: 'Vue.js components rebuilt into a consistent, responsive interface.',
+        label: 'Storefront & Admin SPA',
+        detail: 'Nuxt 2 / Vue 2 static SPA (ssr: false, target: static) with Vuex + AES-encrypted vuex-persist, Tailwind + Vuetify + Oruga, Tiptap, payment SDKs Stripe.js/PayPal JS/Square, and 11 admin pages.',
       },
       {
-        label: 'Application',
-        detail: 'PHP application serves store and community content.',
+        label: 'Laravel Layered API',
+        detail: 'Laravel 9 REST under /api/v1 with 24 controllers and module services (Auth, User, Item, Category, Tag, Order, Payment, Shipping, Currency, Mail, Media, Storage, Upload, Support, Utility, Http) plus BaseRepository/Eloquent repositories and manual DI bindings.',
       },
       {
-        label: 'Data',
-        detail: 'MySQL query optimization removed the largest page-load bottlenecks.',
+        label: 'Payments & Order Engine',
+        detail: 'PaymentGatewayInterface strategy with BasePaymentGateway + gateway classes, shared OrderCalculationService, session auth for /auth, and auth:sanctum guarding admin writes.',
       },
       {
-        label: 'Discovery',
-        detail: 'SEO metadata and semantic structure improve search visibility.',
+        label: 'Data & Persistence',
+        detail: 'MySQL 8.0 with Eloquent models for items, variants, categories, tags, shipping hierarchies, taxes/toggles, discount codes, orders/line items, subscribers, and home/about content.',
+      },
+      {
+        label: 'Infrastructure & Delivery',
+        detail: 'Docker Compose dev/prod/shared-prod with PHP 8.1-FPM, Nginx Alpine, MySQL 8, phpMyAdmin, and Nginx routing /api FastCGI to backend:9000, /sanctum, /storage.',
       },
     ],
-    integrations: ['MySQL', 'SEO tooling'],
-    stack: ['Vue.js', 'PHP', 'MySQL', 'SEO', 'Performance Optimization'],
+    integrations: ['Stripe', 'PayPal', 'Square'],
+    stack: ['Nuxt 2', 'Vue 2', 'Vuex', 'Vuetify', 'Tailwind CSS', 'Oruga', 'Tiptap', 'Laravel 9', 'PHP 8.1', 'Sanctum', 'MySQL 8', 'Docker Compose', 'Nginx', 'phpMyAdmin'],
     links: [{ label: 'thedrumhq.com.au', href: 'https://thedrumhq.com.au/' }],
     preview: { monogram: 'DH', tone: 'emerald', motif: 'commerce' },
-  },
-  {
-    id: 'plumbing-express',
-    name: 'Plumbing Express Solutions',
-    client: 'Plumbing Express Solutions',
-    category: 'cms',
-    status: 'Completed',
-    summary: 'A fast, always-on local service site engineered for lead capture.',
-    challenge:
-      'The business needed a dependable 24/7 presence, local SEO structure, and zero-downtime hosting.',
-    solution:
-      'Engineered a custom WordPress layout, optimized Core Web Vitals, and configured secure server deployment.',
-    impact: { value: '24/7', label: 'lead capture' },
-    deliverables: [
-      'Custom WordPress layout',
-      'Core Web Vitals tuning',
-      'Secure server deployment',
-      'Local SEO structure',
-    ],
-    architecture: [
-      {
-        label: 'Edge',
-        detail: 'Nginx serves cached pages with TLS configured at the server.',
-      },
-      {
-        label: 'CMS',
-        detail: 'Custom WordPress templates keep service pages easy to update.',
-      },
-      {
-        label: 'Performance',
-        detail: 'Core Web Vitals tuning prioritizes fast mobile loads.',
-      },
-      {
-        label: 'Hosting',
-        detail: 'DigitalOcean deployment keeps the site available around the clock.',
-      },
-    ],
-    integrations: ['DigitalOcean', 'Nginx', 'WordPress'],
-    stack: ['WordPress', 'PHP', 'CSS3', 'DigitalOcean', 'Nginx'],
-    links: [
-      { label: 'plumbingexpresssolutions.com', href: 'https://plumbingexpresssolutions.com/' },
-    ],
-    preview: { monogram: 'PE', tone: 'amber', motif: 'editorial' },
-  },
-  {
-    id: 'blistik',
-    name: 'Blistik Ads & Digital Tech',
-    client: 'Blistik',
-    category: 'cms',
-    status: 'Completed',
-    summary: 'A digital agency platform with custom layouts—no page-builder bloat.',
-    challenge:
-      'The brand needed high-end interactive UI without relying on heavy builder plugins or fragile custom markup.',
-    solution:
-      'Developed a custom WordPress theme, integrated responsive components, and tuned asset delivery for fast loading.',
-    impact: { value: '0', label: 'page-builder plugins' },
-    deliverables: [
-      'Custom WordPress theme',
-      'Responsive UI components',
-      'Asset performance tuning',
-      'Clean custom code',
-    ],
-    architecture: [
-      {
-        label: 'Frontend',
-        detail: 'Custom theme templates with responsive, interactive components.',
-      },
-      {
-        label: 'CMS',
-        detail: 'WordPress provides editorial control without page-builder dependency.',
-      },
-      {
-        label: 'Assets',
-        detail: 'Tuned delivery keeps scripts and styles lightweight.',
-      },
-      {
-        label: 'Delivery',
-        detail: 'Custom PHP replaces plugin bloat with maintainable code.',
-      },
-    ],
-    integrations: ['WordPress', 'Custom PHP'],
-    stack: ['WordPress', 'Custom PHP', 'JavaScript', 'Tailwind/CSS'],
-    links: [{ label: 'blistik.com', href: 'https://blistik.com/' }],
-    preview: { monogram: 'BL', tone: 'violet', motif: 'editorial' },
-  },
-  {
-    id: 'pageone-portal',
-    name: 'PageOne247 Corporate Portal',
-    client: 'PageOne247',
-    category: 'cms',
-    status: 'Completed',
-    summary: 'The agency’s corporate hub, running on the same consolidated container stack.',
-    challenge:
-      'Multiple containerized services needed unified routing, security, and coordinated releases.',
-    solution:
-      'Centralized deployment behind Nginx Proxy Manager and standardized the container runtime across the agency’s services.',
-    impact: { value: '1', label: 'routing layer' },
-    deliverables: [
-      'Unified proxy routing',
-      'Containerized deployment',
-      'SSL coordination',
-      'Release standardization',
-    ],
-    architecture: [
-      {
-        label: 'Edge',
-        detail: 'Nginx Proxy Manager provides one routing layer for agency services.',
-      },
-      {
-        label: 'Runtime',
-        detail: 'Docker Compose standardizes application environments.',
-      },
-      {
-        label: 'Security',
-        detail: 'TLS and DNS changes are coordinated centrally.',
-      },
-      {
-        label: 'Delivery',
-        detail: 'Shared release conventions keep client deployments predictable.',
-      },
-    ],
-    integrations: ['Docker', 'Nginx Proxy Manager', 'DigitalOcean'],
-    stack: ['WordPress', 'Docker', 'Nginx Proxy Manager', 'DigitalOcean'],
-    links: [{ label: 'pageone247.com', href: 'https://pageone247.com/' }],
-    preview: { monogram: 'P1', tone: 'blue', motif: 'editorial' },
-  },
-  {
-    id: 'enterprise-clients',
-    name: 'Enterprise Client Solutions',
-    client: 'Multi-client portfolio',
-    category: 'cms',
-    status: 'Completed',
-    summary:
-      'Custom-coded WordPress deployments, directories, and performance-tuned regional sites.',
-    challenge:
-      'Client sites faced speed degradation, plugin bloat, and fragmented security across different hosting providers.',
-    solution:
-      'Executed zero-downtime migrations, cleaned custom PHP codebases, hardened cPanel and WordPress, and automated SSL.',
-    impact: { value: '0', label: 'downtime migrations' },
-    deliverables: [
-      'Zero-downtime migrations',
-      'PHP codebase cleanup',
-      'Security hardening',
-      'Automated SSL',
-    ],
-    architecture: [
-      {
-        label: 'Migration',
-        detail: 'DNS and hosting moves staged to avoid downtime.',
-      },
-      {
-        label: 'Application',
-        detail: 'Legacy PHP cleaned and right-sized for each client.',
-      },
-      {
-        label: 'Security',
-        detail: 'cPanel and WordPress hardening closes common exposure paths.',
-      },
-      {
-        label: 'TLS',
-        detail: 'SSL issuance and renewal automated across hosts.',
-      },
-    ],
-    integrations: ['cPanel', 'Cloudflare', 'MySQL', "Let's Encrypt"],
-    stack: ['WordPress', 'PHP', 'MySQL', 'cPanel', 'SSL / DNS Management'],
-    links: [
-      { label: 'databasy.io', href: 'https://databasy.io/' },
-      { label: 'glitteratiperformanceco.com', href: 'https://glitteratiperformanceco.com/' },
-      { label: 'princeig.com.au', href: 'https://princeig.com.au/' },
-      { label: 'globalspec.com.au', href: 'https://globalspec.com.au/' },
-    ],
-    preview: { monogram: 'EC', tone: 'emerald', motif: 'editorial' },
-  },
-  {
-    id: 'databasy-mothership',
-    name: 'Databasy Mothership',
-    client: 'Databasy · Internal product',
-    category: 'web-apps',
-    status: 'In Progress',
-    summary:
-      'Real-time collaborative CRM and workspace platform built with Laravel 13 and Nuxt 4, broadcasting live entity updates across team tabs via Laravel Reverb WebSockets without requiring page refreshes.',
-    challenge:
-      'Team members working across separate browser tabs lost shared state, and real-time updates risked blocking database writes or leaking data to unauthorized users.',
-    solution:
-      'Built a Laravel 13 and Nuxt 4 CRM/workspace platform with a single `WorkspaceEntityChanged` event, a centralized `useRealtimeSync` client layer, Sanctum-scoped private channels, and best-effort broadcasting that keeps database transactions as the source of truth.',
-    impact: { value: 'Real-time', label: 'team-wide sync' },
-    deliverables: [
-      'Real-time CRM and workspace UI',
-      'WorkspaceEntityChanged broadcast contract',
-      'Centralized useRealtimeSync client layer',
-      'Sanctum private channel authorization',
-      'Docker Compose and Nginx deployment',
-    ],
-    architecture: [
-      {
-        label: 'Realtime',
-        detail: 'Laravel Reverb broadcasts entity changes to scoped team channels.',
-      },
-      {
-        label: 'Client',
-        detail: 'Nuxt 4 synchronizes accounts, leads, tasks, messages, workspaces, and memberships through useRealtimeSync.',
-      },
-      {
-        label: 'Security',
-        detail: 'Laravel Sanctum authorizes private channels by workspace and conversation.',
-      },
-      {
-        label: 'Delivery',
-        detail: 'Docker Compose and Nginx support local development and production builds.',
-      },
-    ],
-    integrations: ['Laravel Sanctum', 'Laravel Reverb', 'MySQL', 'Docker Compose', 'Nginx'],
-    stack: [
-      'Laravel 13',
-      'Laravel Reverb',
-      'Nuxt 4',
-      'TypeScript',
-      'Tailwind CSS',
-      'MySQL',
-      'Docker',
-      'Nginx',
-    ],
-    links: [],
-    preview: { monogram: 'DB', tone: 'violet', motif: 'dashboard' },
   },
 ]
 
@@ -787,11 +571,12 @@ export const achievements: Achievement[] = [
   {
     id: 'foundation',
     phase: '2022 — Present',
-    title: 'Joined PageOne247 across product and operations',
+    title: 'Joined PageOne247 as Full-Stack Developer & DevOps Engineer',
     org: 'PageOne247',
     summary:
       'Began shipping Laravel, Nuxt, and WordPress systems while owning the infrastructure they run on.',
     icon: 'foundation',
+    chip: '2022 → present',
   },
   {
     id: 'cost-reduction',
@@ -817,7 +602,7 @@ export const achievements: Achievement[] = [
     title: 'Engineered zero-downtime Kubernetes rollouts',
     summary:
       'Added custom liveness and readiness probes to Fighter Hive so releases could ship without interrupting traffic.',
-    metric: { value: '0', label: 'downtime releases' },
+    metric: { value: '0', label: 'failed rollouts' },
     icon: 'reliability',
   },
   {
@@ -826,7 +611,7 @@ export const achievements: Achievement[] = [
     title: 'Shipped real-time payment verification',
     summary:
       'Implemented reliable payment verification, checkout flows, and live transaction checks across Fighter Hive, TFW9s, and Custom Guitar Books, alongside safer release and update prompts.',
-    metric: { value: 'Live', label: 'transaction checks' },
+    metric: { value: '3 client platforms live', label: 'platforms' },
     icon: 'payments',
   },
   {
@@ -844,19 +629,15 @@ export const achievements: Achievement[] = [
     title: 'Cut page load times by 40%',
     summary:
       'Rebuilt fragmented frontend components and optimized MySQL queries on The Drum HQ to improve engagement.',
-    metric: { value: '40%', label: 'faster loads' },
     icon: 'performance',
   },
   {
     id: 'seo-indexing',
     phase: 'SEO & INDEXING',
-    title: 'Ranked client sites on Google through SEO & indexing',
+    title: 'Improved search visibility and indexing',
     summary:
-      'Improved search discoverability and indexing across client sites including thedrumhq.com.au, tfw9s.com.au, and customguitarbooks.com by refining metadata and site structure, submitting XML sitemaps, inspecting URLs in Google Search Console, and optimizing page performance.',
-    metric: {
-      value: 'thedrumhq.com.au · tfw9s.com.au · customguitarbooks.com',
-      label: 'indexed domains',
-    },
+      'Improved search discoverability and indexing for 3 client sites by refining metadata and site structure, submitting XML sitemaps, and optimizing page performance.',
+    metric: { value: '3 domains indexed', label: 'indexed domains' },
     icon: 'seo',
   },
 ]
@@ -867,66 +648,49 @@ export const techCategories: TechCategory[] = [
     label: 'Frontend',
     description: 'Interfaces that stay fast as they grow.',
     icon: 'frontend',
-    items: ['Nuxt.js', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Core Web Vitals', 'HTML', 'CSS', 'Bootstrap', 'SEO'],
+    items: ['Nuxt.js', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML', 'CSS', 'Core Web Vitals'],
   },
   {
     id: 'backend',
     label: 'Backend & Data',
     description: 'APIs and schemas built for real workloads.',
     icon: 'backend',
-    items: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'SQL Optimization', 'Socket.IO', 'Node', 'Express', 'Python', 'Flask'],
+    primaryItems: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'SQL Optimization', 'Socket.IO'],
+    secondaryItems: ['Node', 'Express', 'Python', 'Flask'],
+    icon: 'backend',
   },
   {
     id: 'cloud',
     label: 'DevOps & Cloud',
     description: 'Boring, observable infrastructure.',
     icon: 'cloud',
-    items: [
-      'Docker',
-      'Docker Compose',
-      'Nginx',
-      'Nginx Proxy Manager',
-      'DigitalOcean',
-      'Linux',
-      'HostGator',
-      'Bash',
-      'Cloudflare',
-      "Let's Encrypt Auto-SSL",
-      'Kubernetes',
-    ],
+    items: ['Docker', 'Docker Compose', 'Nginx', 'Nginx Proxy Manager', 'DigitalOcean', 'Linux', 'Cloudflare', 'Let\'s Encrypt', 'Kubernetes'],
   },
   {
     id: 'payments',
-    label: 'Payments & Analytics',
+    label: 'Commerce & Analytics',
     description: 'Revenue paths, measured end to end.',
     icon: 'payments',
-    items: [
-      'Stripe',
-      'Square',
-      'Afterpay',
-      'PayPal',
-      'e-path Integration',
-      'WooCommerce',
-      'Payment Webhooks',
-      'Conversion Tracking',
-      'Google Search Console',
-      'Meta Pixel',
-      'TikTok Pixel',
-    ],
+    primaryItems: ['Stripe', 'Square', 'Afterpay', 'PayPal', 'Payment Webhooks'],
+    secondaryItems: ['WooCommerce', 'Google Search Console', 'Meta Pixel', 'TikTok Pixel'],
+    icon: 'payments',
   },
   {
     id: 'automation',
     label: 'Automation & Workflows',
     description: 'Connected tools that eliminate manual ops.',
     icon: 'automation',
-    items: ['Zapier', 'n8n', 'HubSpot', 'monday.com'],
+    items: ['n8n', 'Zapier', 'HubSpot', 'monday.com', 'Webhooks', 'Make', 'Slack', 'Google Apps Script'],
+  },
+  {
+    id: 'quality',
+    label: 'Quality & Observability',
+    description: 'Testing, CI/CD, and monitoring in production.',
+    icon: 'shield-check',
+    items: ['Git', 'GitHub Actions', 'PHPUnit', 'Pest', 'Vitest', 'Sentry', 'Uptime Kuma'],
   },
 ]
 
-export const stackNote: StackNote = {
-  label: 'Currently deepening',
-  items: ['Kubernetes', 'AI-assisted development'],
-}
 
 export const contactScopes: ContactScope[] = [
   { id: 'web-app', label: 'Web App', hint: 'Custom platform or product' },

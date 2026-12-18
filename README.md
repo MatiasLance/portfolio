@@ -73,7 +73,7 @@ Open `data/portfolio.ts`. The main exports are:
 - `solutions` — the four engagement offers
 - `projectCategories` / `projects` — filters and full case studies
 - `currentRole` / `achievements` — track-record content
-- `techCategories` / `stackNote` — stack matrix content
+- `techCategories` — stack matrix content
 - `contactScopes` — inquiry form scope options
 - `sectionCopy` — headings and descriptions for every section
 

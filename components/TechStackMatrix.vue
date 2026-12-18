@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Cloud, CodeXml, CreditCard, Database, Layers, Workflow } from 'lucide-vue-next'
+import { CodeXml, Database, CreditCard, Cloud, Workflow, ShieldCheck } from 'lucide-vue-next'
 import type { Component } from 'vue'
-import { sectionCopy, stackNote, techCategories } from '~/data/portfolio'
+import { sectionCopy, techCategories } from '~/data/portfolio'
 import type { TechIconName } from '~/types/portfolio'
 
 const copy = sectionCopy.stack
@@ -12,6 +12,7 @@ const techIcons = {
   cloud: Cloud,
   payments: CreditCard,
   automation: Workflow,
+  quality: ShieldCheck,
 } satisfies Record<TechIconName, Component>
 </script>
 
@@ -19,7 +20,7 @@ const techIcons = {
   <section
     id="stack"
     aria-labelledby="stack-title"
-    class="section-pad relative border-t border-line/60 bg-surface/[0.12]"
+    class="section-pad relative border-t border-white/10 bg-surface/[0.12]"
   >
     <div class="container-page">
       <SectionHeading
@@ -29,11 +30,11 @@ const techIcons = {
         title-id="stack-title"
       />
 
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-2">
+      <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-2">
         <article
           v-for="(category, index) in techCategories"
           :key="category.id"
-          :class="index === techCategories.length - 1 ? 'sm:col-span-2 md:col-span-2' : ''"
+          :class="index <= 3 ? 'sm:col-span-1 md:col-span-1' : 'col-span-1'"
           class="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/30 p-5 transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface/50 hover:shadow-card"
         >
           <div
@@ -59,40 +60,19 @@ const techIcons = {
             {{ category.description }}
           </p>
 
-          <div class="relative mt-auto pt-5">
-            <ul class="flex flex-wrap gap-1.5 border-t border-line pt-5">
-              <li v-for="item in category.items" :key="item" class="pill">
+          <div class="mt-5 flex flex-col sm:flex-row gap-3">
+            <ul v-if="category.primaryItems && category.primaryItems.length > 0" class="flex flex-wrap gap-1.5 border-t border-line pt-5">
+              <li v-for="item in category.primaryItems" :key="item" class="pill">
+                {{ item }}
+              </li>
+            </ul>
+            <ul v-if="category.secondaryItems && category.secondaryItems.length > 0" class="flex flex-wrap gap-1.5 border-t border-line pt-5">
+              <li v-for="item in category.secondaryItems" :key="item" class="pill pill--secondary">
                 {{ item }}
               </li>
             </ul>
           </div>
         </article>
-      </div>
-
-      <div
-        class="mt-4 flex flex-col gap-4 rounded-2xl border border-line bg-surface/30 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <div class="flex items-center gap-3">
-          <span
-            class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/20 bg-white/[0.08] text-white"
-          >
-            <Layers class="h-4 w-4" aria-hidden="true" />
-          </span>
-          <div>
-            <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-500">
-              {{ stackNote.label }}
-            </p>
-            <p class="mt-0.5 text-[12px] text-neutral-400">
-              Expanding depth without adding operational noise.
-            </p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap gap-1.5">
-          <span v-for="item in stackNote.items" :key="item" class="pill">
-            {{ item }}
-          </span>
-        </div>
       </div>
     </div>
   </section>

@@ -124,6 +124,10 @@
     @apply inline-flex items-center rounded-md border border-line bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] leading-5 text-neutral-300;
   }
 
+  .pill--secondary {
+    @apply inline-flex items-center rounded-md border border-line bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] leading-5 text-neutral-400;
+  }
+
   .skip-link {
     @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-black shadow-glow transition-transform duration-200 focus:translate-y-0;
   }

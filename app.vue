@@ -12,6 +12,7 @@ useSeoMeta({
   ogTitle: site.title,
   ogDescription: site.description,
   ogUrl: `${siteUrl}/`,
+  viewport: 'width=device-width, initial-scale-1',
   ogSiteName: profile.name,
   ogImage: site.ogImage,
   ogImageAlt: `${profile.name} — ${profile.role}`,
@@ -58,22 +59,23 @@ useHead({
 
 <template>
   <div id="top" class="relative min-h-screen overflow-x-clip">
-    <ClientOnly>
-      <PreloaderTerminal />
-    </ClientOnly>
+    <PreloaderTerminal />
+    <ElectricBackground class="z-10" />
 
-    <a href="#main-content" class="skip-link">Skip to content</a>
+    <div id="site-shell">
+      <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <AppNavbar />
+      <AppNavbar />
 
-    <main id="main-content" tabindex="-1" class="outline-none">
-      <HeroSection />
-      <SolutionsGrid />
-      <ProjectsShowcase />
-      <TrackRecordTimeline />
-      <TechStackMatrix />
-    </main>
+      <main id="main-content" tabindex="-1" class="outline-none">
+        <HeroSection />
+        <SolutionsGrid />
+        <ProjectsShowcase />
+        <TrackRecordTimeline />
+        <TechStackMatrix />
+      </main>
 
-    <ContactFooter />
+      <ContactFooter />
+    </div>
   </div>
 </template>

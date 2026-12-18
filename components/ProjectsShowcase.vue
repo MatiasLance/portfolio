@@ -49,7 +49,7 @@ watch(activeFilter, () => {
   <section
     id="work"
     aria-labelledby="work-title"
-    class="section-pad relative overflow-hidden border-t border-line/60 bg-surface/[0.12]"
+    class="section-pad relative overflow-hidden border-t border-white/10 bg-surface/[0.12]"
   >
     <div
       class="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-white/[0.05] blur-[120px]"

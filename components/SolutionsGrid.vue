@@ -9,7 +9,7 @@ const copy = sectionCopy.solutions
   <section
     id="solutions"
     aria-labelledby="solutions-title"
-    class="section-pad relative border-t border-line/60"
+    class="section-pad relative border-t border-white/10"
   >
     <div class="container-page">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -24,7 +24,7 @@ const copy = sectionCopy.solutions
           href="#work"
           class="group inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-[13px] font-medium text-neutral-400 transition-colors hover:text-white lg:self-auto"
         >
-          See the work
+          See how I've done this
           <ArrowUpRight
             class="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             aria-hidden="true"
@@ -84,16 +84,29 @@ const copy = sectionCopy.solutions
             </li>
           </ul>
 
-          <a
-            href="#contact"
-            class="relative mt-6 inline-flex min-h-11 items-center gap-1.5 self-start text-[13px] font-medium text-neutral-300 transition-colors hover:text-white"
+          <p
+            class="relative mt-2 text-sm leading-relaxed text-neutral-500 font-mono truncate"
           >
-            Discuss this engagement
-            <ArrowUpRight
-              class="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </a>
+            {{ solution.proof }}
+          </p>
+
+          <div class="relative mt-2 flex items-center gap-2">
+            <span
+              class="text-[10px] uppercase tracking-[0.15em] text-neutral-400 flex items-center gap-1.5"
+            >
+              {{ solution.engagementType }}
+            </span>
+            <a
+              href="#contact"
+              class="relative inline-flex min-h-11 items-center gap-1.5 self-start text-[13px] font-medium text-white transition-colors hover:text-neutral-800"
+            >
+              {{ solution.ctaLabel }}
+              <ArrowUpRight
+                class="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
         </article>
       </div>
     </div>
