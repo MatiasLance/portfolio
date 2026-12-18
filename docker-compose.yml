@@ -9,3 +9,16 @@ services:
     ports:
       - "${PORT:-8080}:80"
     restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      target: api
+    ports:
+      - "${API_PORT:-3001}:3000"
+    restart: unless-stopped
+    environment:
+      CONTACT_API_TOKEN: ${CONTACT_API_TOKEN:-}
+      GMAIL_USER: ${GMAIL_USER:-}
+      GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD:-}
+      CONTACT_TO: ${CONTACT_TO:-}

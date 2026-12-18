@@ -127,6 +127,7 @@ export interface Project {
   id: string
   name: string
   client: string
+  context?: string
   category: ProjectCategory
   status: 'Completed' | 'In Progress'
   summary: string

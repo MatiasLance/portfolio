@@ -130,6 +130,12 @@ async function goToContact() {
                     Client / context
                   </p>
                   <p class="mt-2 text-sm font-medium text-neutral-200">{{ project.client }}</p>
+                  <p
+                    v-if="project.context"
+                    class="mt-1 text-[11px] leading-relaxed text-neutral-500"
+                  >
+                    {{ project.context }}
+                  </p>
                   <a
                     v-if="primaryLink"
                     :href="primaryLink.href"

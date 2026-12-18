@@ -54,22 +54,14 @@ onBeforeUnmount(() => {
         "
       >
         <a
-          href="#top"
-          class="group flex min-h-11 items-center gap-2.5 rounded-xl pr-2"
-          :aria-label="`${profile.name} — back to top`"
+          href="/"
+          class="group flex min-h-11 items-center rounded-xl"
+          :aria-label="`${profile.initials} — back to top`"
         >
           <span
             class="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-white/[0.12] to-white/[0.02] font-mono text-[11px] font-medium tracking-[0.08em] text-white transition-colors group-hover:border-white/40"
           >
             {{ profile.initials }}
-          </span>
-          <span class="hidden text-left leading-tight sm:block">
-            <span class="block text-[13px] font-semibold text-white">{{ profile.name }}</span>
-            <span
-              class="hidden font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-500 xl:block"
-            >
-              {{ profile.role }}
-            </span>
           </span>
         </a>
 
@@ -143,7 +135,6 @@ onBeforeUnmount(() => {
                 >
                   {{ profile.initials }}
                 </span>
-                <span class="text-[13px] font-semibold text-white">{{ profile.name }}</span>
               </div>
 
               <button

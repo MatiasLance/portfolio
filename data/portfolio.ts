@@ -16,7 +16,7 @@ import type {
 } from '~/types/portfolio'
 
 export const site: SiteMeta = {
-  title: 'Marcelo Matias — Full-Stack & Infrastructure Engineer',
+  title: 'Marcelo Matias — Full-stack web developer - DevOps Engineer',
   description:
     'Full-stack and infrastructure engineer building Laravel, Nuxt, and WordPress platforms that cut hosting costs, compress release cycles, and hold up in production.',
   url: 'https://matiaslance.github.io',
@@ -26,7 +26,7 @@ export const site: SiteMeta = {
 export const profile: Profile = {
   name: 'Marcelo Matias',
   initials: 'MM',
-  role: 'Full-Stack & Infrastructure Engineer',
+  role: 'Full-stack web developer - DevOps Engineer',
   location: 'Davao City, Philippines',
   timezone: 'GMT+8',
   email: 'marcelomatias.0198@gmail.com',
@@ -63,14 +63,15 @@ export const hero: HeroContent = {
   headline: 'Complex platforms.',
   headlineAccent: 'Measurable outcomes.',
   description:
-    'I’m Marcelo Matias, a full-stack and infrastructure engineer. I build systems that ship faster, cost less, and hold up under production load from ambitious product requirements.',
+    'DevOps Engineer and Full Stack Web Developer (4+ years’ experience)\n\n' +
+    'Combining both software development and systems administration I design, develop and implement web solutions. Alongside developing Laravel and Nuxt.js/Vue.js based apps – I also containerise, setup Nginx and Nginx Proxy Manager and administer Linux systems. Automating is another key area that I support.',
   primaryCta: { label: 'Explore case studies', href: '#work' },
   secondaryCta: { label: 'Book a consultation', href: '#contact' },
   note: 'Currently engineering at PageOne247',
   snapshot: {
     label: 'Partner snapshot',
     rows: [
-      { label: 'Focus', value: 'Product engineering + infrastructure' },
+      { label: 'Focus', value: 'DevOps + Full Stack Web Development' },
       { label: 'Stack', value: 'Laravel · Nuxt · Docker' },
       { label: 'Engagement', value: 'Remote · GMT+8' },
     ],
@@ -239,41 +240,85 @@ export const projects: Project[] = [
     id: 'fighter-hive',
     name: 'Fighter Hive',
     client: 'Fighter Hive',
+    context: 'Combat-sports media, PPV & subscription platform',
     category: 'web-apps',
     status: 'Completed',
     summary:
-      'A high-concurrency combat sports platform engineered for zero-downtime releases.',
+      'A three-tier, containerized combat-sports media and commerce platform—combining fight video-on-demand, live event access, subscriptions, e-commerce, and multi-role admin—delivered on DigitalOcean Kubernetes.',
     challenge:
-      'Rapid feature releases and traffic spikes made restarts risky. The team needed reliable rollout health checks and a frontend that could keep up.',
+      'Delivering a unified combat-sports platform needed to handle fight video-on-demand with time-limited purchase entitlements, live event ticketing, merchandise e-commerce, recurring subscriptions, multi-role onboarding (fighters, promoters, gyms, trainers), and secure multi-gateway payments—all across a scalable, zero-downtime deployment.',
     solution:
-      'Engineered the Nuxt 2 + Laravel application and tuned Kubernetes liveness and readiness probes so deployments never took the platform offline.',
-    impact: { value: '0', label: 'downtime releases' },
+      'Engineered a decoupled Nuxt 2 SPA (47 pages, 168 components, 12 Vuex modules) and a modular Laravel 9 REST API using Sanctum SPA authentication, domain services/repositories, custom entitlement middleware (FightAccessMiddleware, SubscriptionStatus, SingleSession), FFmpeg/Vimeo video processing, and Stripe/PayPal payment abstraction. Containerized the frontend, backend + queue worker, and realtime service with Kubernetes manifests, ingress-nginx, cert-manager TLS, Ansible build automation, and Jenkins CI/CD pushing to DigitalOcean Container Registry.',
+    impact: {
+      value: '330+',
+      label: 'API routes across 29 domain modules, 47 models & 105 migrations',
+    },
     deliverables: [
-      'Nuxt 2 + Laravel delivery',
-      'Kubernetes health probes',
-      'Zero-downtime rollout plan',
-      'Containerized runtime',
+      'Nuxt 2 storefront & multi-role admin SPA',
+      'Laravel 9 modular API with entitlement middleware',
+      'Stripe/PayPal commerce & subscription checkout',
+      'FFmpeg/Vimeo video processing pipeline',
+      'Kubernetes delivery with Jenkins CI/CD',
     ],
     architecture: [
       {
-        label: 'Client',
-        detail: 'Nuxt 2 frontend served with server-side rendering for fast first paint.',
+        label: 'Storefront & Admin SPA',
+        detail:
+          'Nuxt 2 static SPA served by nginx 1.26 Alpine; 47 pages, 168 components, persisted Vuex state, Sanctum CSRF plugin, version-checker update banner, and stale-chunk reload handling.',
       },
       {
-        label: 'Application',
-        detail: 'Laravel API handles authentication, content, and community workflows.',
+        label: 'Modular Laravel API',
+        detail:
+          'Laravel 9 modular monolith (38 controllers, 29 module directories, 105 migrations) with BaseRepository/Eloquent layers, Spatie RBAC (superadmin, admin, promoter, gym, trainer, fighter, pro_fighter), rate limiting, and admin impersonation.',
       },
       {
-        label: 'Orchestration',
-        detail: 'Kubernetes deployments use custom liveness and readiness probes before traffic shifts.',
+        label: 'Media, Commerce & Payments',
+        detail:
+          'Stripe & PayPal checkout abstraction covering shop orders, fight PPV, event tickets, refunds, and Cashier subscriptions; DigitalOcean Spaces (S3/CDN), Vimeo API, FFmpeg trimming/thumbnails, and HTTP SMTP relay email templates.',
       },
       {
-        label: 'Data',
-        detail: 'MySQL backs application state with containerized backups.',
+        label: 'Entitlement & Session Security',
+        detail:
+          'FightAccessMiddleware enforces active FightPurchaseLine before serving paid videos; SubscriptionStatus middleware enforces plan expiry; SingleSession middleware invalidates stale sessions; same-origin /sanctum, /api, and /storage routing.',
+      },
+      {
+        label: 'Kubernetes Delivery & CI/CD',
+        detail:
+          "DOKS deployments (frontend x3, backend x2, socket x1), nginx ingress + cert-manager/Let's Encrypt, migration job, Ansible image-builder provisioning, Jenkins Docker buildx to DigitalOcean Container Registry, and k6 load testing.",
       },
     ],
-    integrations: ['Kubernetes', 'Docker', 'MySQL', 'Git'],
-    stack: ['Nuxt.js', 'Laravel', 'Kubernetes', 'Docker', 'MySQL'],
+    integrations: [
+      'Stripe',
+      'PayPal',
+      'Vimeo API',
+      'DigitalOcean Spaces',
+      'DigitalOcean Container Registry',
+      'k6',
+    ],
+    stack: [
+      'Nuxt 2',
+      'Vue 2',
+      'Vuex',
+      'Vuetify',
+      'Tailwind CSS',
+      'Laravel 9',
+      'PHP 8',
+      'Sanctum',
+      'Cashier',
+      'MySQL 8',
+      'Stripe',
+      'PayPal',
+      'FFmpeg',
+      'Vimeo API',
+      'DigitalOcean Spaces',
+      'Kubernetes (DOKS)',
+      'ingress-nginx',
+      'cert-manager',
+      'Jenkins',
+      'Ansible',
+      'Docker',
+      'k6',
+    ],
     links: [{ label: 'fighterhive.com', href: 'https://fighterhive.com/' }],
     preview: { monogram: 'FH', tone: 'emerald', motif: 'dashboard' },
   },
@@ -281,41 +326,72 @@ export const projects: Project[] = [
     id: 'muscle-prime',
     name: 'Muscle Prime',
     client: 'Muscle Prime',
+    context: 'Direct-to-consumer e-commerce (muscleprime.ai)',
     category: 'web-apps',
     status: 'Completed',
     summary:
-      'An e-commerce and fitness platform with real-time payment verification and a path to Kubernetes.',
+      'Australian D2C e-commerce storefront and admin back office built as a decoupled Nuxt 2 static SPA + Laravel 9 modular monolith API, containerized with Docker Compose behind Nginx Proxy Manager.',
     challenge:
-      'The platform needed trustworthy live payment confirmation, safe update prompts during releases, and infrastructure that could scale with demand.',
+      'The platform required a reliable direct-to-consumer checkout with trustworthy payment confirmation, server-verified discount calculations, and secure order processing—while preventing discount-code race conditions and price-tampering between the SPA and payment gateway.',
     solution:
-      'Integrated e-path payments with live verification, shipped real-time version notifications, and started the runtime migration to Kubernetes.',
-    impact: { value: 'Real-time', label: 'payment verification' },
+      'Delivered and hardened a decoupled Nuxt 2 storefront and Laravel 9 modular monolith API with Sanctum SPA authentication, Redis/Horizon async queues, AWS S3 media storage, and a custom Epath payment integration. Centralized discount logic in a dedicated DiscountApplicationService with an atomic redemption ledger, schema hardening migration, and gateway amount-integrity verification so server totals are enforced end-to-end.',
+    impact: {
+      value: 'Live',
+      label: 'D2C storefront + custom Epath checkout & hardened discount ledger',
+    },
     deliverables: [
-      'e-path payment integration',
-      'Live transaction verification',
-      'Version update notifications',
-      'Kubernetes migration',
+      'Decoupled Nuxt 2 storefront & Laravel 9 API',
+      'Custom Epath checkout & payment verification',
+      'Atomic discount ledger & schema hardening',
+      'Redis/Horizon async order & mail queues',
+      'Docker Compose deployment behind Nginx Proxy Manager',
     ],
     architecture: [
       {
         label: 'Storefront',
-        detail: 'PHP application and backend API serve products, accounts, and checkout.',
+        detail:
+          'Nuxt 2 static SPA (ssr: false, target: static) with Vuex persisted state, Vuetify/Tailwind UI, custom checkout forms, and publicRuntimeConfig for gateway keys and base URLs.',
       },
       {
-        label: 'Payments',
-        detail: 'e-path gateway integration verifies transactions in real time before orders complete.',
+        label: 'API & Domain',
+        detail:
+          'Laravel 9 modular monolith organized into domain modules (Auth, User, Item, Cart, Order, Payment, Discount, Mail) with service + repository interfaces bound via DI and Sanctum SPA-cookie auth.',
       },
       {
-        label: 'Delivery',
-        detail: 'Version notification modals keep active sessions aligned during releases.',
+        label: 'Payments & Hardening',
+        detail:
+          'PaymentGatewayInterface abstraction with Epath as the live gateway, AUD + 10% GST calculation in PaymentServiceInterface, RFC7807-style JSON error envelopes, and atomic DiscountApplicationService + discount_code_redemptions ledger.',
       },
       {
-        label: 'Infrastructure',
-        detail: 'Docker today, with Kubernetes adopted for fault tolerance and scale.',
+        label: 'Async & Storage',
+        detail:
+          'Redis 7 + Laravel Horizon workers for order/mail processing, MySQL 8 persistence, and AWS S3 for product media.',
+      },
+      {
+        label: 'Infrastructure & Delivery',
+        detail:
+          "Docker Compose dev/prod stacks, Nginx serving immutable /_nuxt/* assets and proxying /api/* to PHP-FPM, and Nginx Proxy Manager (OpenResty) terminating TLS via Let's Encrypt.",
       },
     ],
-    integrations: ['e-path', 'Docker', 'Kubernetes', 'Backend API'],
-    stack: ['PHP', 'Docker', 'Kubernetes', 'Payment Integration', 'Backend API'],
+    integrations: ['Epath', 'AWS S3', 'Redis 7', 'Nginx Proxy Manager'],
+    stack: [
+      'Laravel 9',
+      'PHP 8',
+      'MySQL 8',
+      'Redis 7',
+      'Laravel Horizon',
+      'Sanctum',
+      'Nuxt 2',
+      'Vue 2',
+      'Vuex',
+      'Vuetify',
+      'Tailwind CSS',
+      'Docker Compose',
+      'Nginx',
+      'Nginx Proxy Manager',
+      'AWS S3',
+      'Epath',
+    ],
     links: [{ label: 'muscleprime.ai', href: 'https://muscleprime.ai/' }],
     preview: { monogram: 'MP', tone: 'violet', motif: 'commerce' },
   },
@@ -364,40 +440,70 @@ export const projects: Project[] = [
     id: 'final-whistle',
     name: 'The Final Whistle',
     client: 'The Final Whistle',
+    context: 'Youth rugby league 9s competition operations & commerce',
     category: 'ecommerce',
     status: 'Completed',
-    summary: 'Sports e-commerce with live engagement features shipped safely through staging.',
+    summary:
+      'End-to-end youth rugby league competition platform combining public draws/ladders, team & player registrations, merchandise e-commerce, multi-portal back office, and real-time Socket.IO updates.',
     challenge:
-      'New interactive features risked production incidents and latency during peak match-day traffic.',
+      'Organisers needed a single integrated platform to run youth rugby league 9s competitions end-to-end—public draws, results, ladders, team/individual registrations with waiting lists, merchandise e-commerce, and separate Admin/Manager portals—without risking real-time status desync or payment failures under load.',
     solution:
-      'Provisioned dedicated staging to validate the Waiting Lounge experience, then implemented Socket.IO real-time rendering for live engagement.',
-    impact: { value: 'Live', label: 'match-day engagement' },
+      'Architected and delivered a modular monolith Laravel 9 REST API and Nuxt 2 static SPA orchestrated with Docker and Nginx. Implemented a domain service/repository layer, Spatie RBAC (admin/superadmin/manager), multi-gateway checkout (Stripe, PayPal, Square, Afterpay), Twilio SMS invitations with encrypted tokens, and a standalone Express/Socket.IO service for live registration status, waiting-lounge queues, item-list invalidation, and deploy notifications.',
+    impact: {
+      value: '124+',
+      label: 'Database migrations & 40+ Eloquent models across 20+ domain modules',
+    },
     deliverables: [
-      'Staging validation workflow',
-      'Socket.IO real-time features',
-      'Interactive engagement UX',
-      'Release safety checks',
+      'Public draws, results & ladders',
+      'Team & player registration with waiting lists',
+      'Merchandise e-commerce & multi-gateway checkout',
+      'Admin & Manager back-office portals',
+      'Real-time Socket.IO status & deploy notifications',
     ],
     architecture: [
       {
         label: 'Client',
-        detail: 'Vue.js storefront renders live match-day experiences.',
+        detail:
+          'Nuxt 2 / Vue 2 static SPA with Vuex persistence, role-guarded /admin and /manage portals, Vuetify/Tailwind/Oruga UI, and Tiptap rich content.',
       },
       {
-        label: 'Real time',
-        detail: 'Socket.IO streams updates without page refreshes.',
+        label: 'API & Domain',
+        detail:
+          'Laravel 9 modular monolith with Sanctum session auth, service/repository interfaces, per-module query filters, and 20+ domain modules (Events, Teams, Players, Registrations, Orders, Payments, Content).',
       },
       {
-        label: 'Release',
-        detail: 'Dedicated staging validates Waiting Lounge features before production.',
+        label: 'Data & Payments',
+        detail:
+          'MySQL 8 with 124 migrations and 40+ models; gateway abstraction supporting Stripe, PayPal, Square, and Afterpay with throttled payment/calculation endpoints.',
       },
       {
-        label: 'Commerce',
-        detail: 'Storefront and checkout run alongside live engagement surfaces.',
+        label: 'Real-time',
+        detail:
+          'Standalone Express 5 + Socket.IO 4 service on :3001 triggered via Laravel NotifyService HTTP endpoints and proxied through Nginx at /socket.io/.',
+      },
+      {
+        label: 'Infrastructure & Release',
+        detail:
+          'Docker Compose for local/staging/prod, Nginx reverse proxy (SPA fallback, /api FastCGI, /storage, /socket.io), git submodules, and Bash static-build + SCP deployment scripts.',
       },
     ],
-    integrations: ['Socket.IO', 'Staging environments', 'Vue.js'],
-    stack: ['Vue.js', 'Socket.IO', 'Staging Environments', 'Real-Time Data'],
+    integrations: ['Stripe', 'PayPal', 'Square', 'Afterpay', 'Twilio', 'Socket.IO'],
+    stack: [
+      'Nuxt 2',
+      'Vue 2',
+      'Laravel 9',
+      'PHP 8',
+      'MySQL 8',
+      'Socket.IO',
+      'Express',
+      'Docker',
+      'Nginx',
+      'Stripe',
+      'Square',
+      'PayPal',
+      'Afterpay',
+      'Twilio',
+    ],
     links: [{ label: 'tfw9s.com.au', href: 'https://tfw9s.com.au/' }],
     preview: { monogram: 'FW', tone: 'blue', motif: 'commerce' },
   },
@@ -670,10 +776,10 @@ export const projects: Project[] = [
 
 export const currentRole: CurrentRole = {
   company: 'PageOne247',
-  title: 'Full-Stack & Infrastructure Engineer',
+  title: 'Full-stack web developer - DevOps Engineer',
   period: '2022 — Present',
   location: 'Davao City, Philippines',
-  focus: 'Product engineering + infrastructure',
+  focus: 'DevOps + Full Stack Web Development',
   principle: 'Application code and the environment it runs in are one problem.',
 }
 

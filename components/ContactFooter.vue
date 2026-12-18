@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-vue-next'
 import type { Component } from 'vue'
+import { useRuntimeConfig } from '#app'
 import { contactScopes, profile, sectionCopy, site } from '~/data/portfolio'
 import type { ContactFormState } from '~/types/portfolio'
 
@@ -109,10 +110,58 @@ async function handleSubmit() {
     return
   }
 
-  submitted.value = true
-  await nextTick()
-  successPanel.value?.focus()
-  window.location.href = draftHref.value
+  const config = useRuntimeConfig()
+  const token = config.public.contactApiToken
+
+  if (!token) {
+    // Token not configured – fall back to showing the success panel
+    submitted.value = true
+    await nextTick()
+    successPanel.value?.focus()
+    return
+  }
+
+  const formData = {
+    name: form.name.trim(),
+    email: form.email.trim(),
+    company: form.company.trim(),
+    scope: form.scope,
+    message: form.message.trim(),
+  }
+
+  try {
+    await $fetch('/api/contact', {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+    })
+
+    // API success – show the success panel (keeps the form hidden)
+    submitted.value = true
+    await nextTick()
+    successPanel.value?.focus()
+  }
+  catch (e: any) {
+    // API error – keep the form visible, surface the error
+    if (e.statusCode === 400) {
+      if (e.errors) {
+        if (e.errors.name) errors.name = e.errors.name
+        if (e.errors.email) errors.email = e.errors.email
+        if (e.errors.message) errors.message = e.errors.message
+      } else {
+        errors.message = 'Failed to send inquiry. Please check your inputs.'
+      }
+    }
+    else if (e.statusCode === 401) {
+      errors.message = e.message || 'Invalid or missing API token.'
+    }
+    else {
+      errors.message = e.message || 'Failed to send inquiry. Please try again.'
+    }
+  }
 }
 
 function resetForm() {
