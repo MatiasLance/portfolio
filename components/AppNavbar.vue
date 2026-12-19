@@ -4,9 +4,6 @@ import { nav, profile } from '~/data/portfolio'
 
 const activeSection = useActiveSection(nav.map((item) => item.id))
 
-const runtimeConfig = useRuntimeConfig()
-const homeHref = runtimeConfig.app.baseURL
-
 const menuOpen = ref(false)
 const scrolled = ref(false)
 const menuPanel = ref<HTMLElement | null>(null)
@@ -58,7 +55,7 @@ onBeforeUnmount(() => {
       >
         <!-- Logo / Home -->
         <a
-          :href="homeHref"
+          href="#top"
           class="group flex min-h-11 items-center rounded-xl"
           :aria-label="`${profile.initials} — back to top`"
         >
