@@ -1,3 +1,5 @@
+const baseURL = process.env.NUXT_APP_BASE_URL || '/portfolio/'
+
 const preloaderBootScript = `(function(){try{var forced=new URLSearchParams(window.location.search).get('preloader')==='1';var seen=false;try{seen=window.sessionStorage.getItem('portfolio-preloader-seen')==='1'}catch(e){}if(forced||!seen){document.documentElement.setAttribute('data-preloader-pending','')}}catch(e){document.documentElement.setAttribute('data-preloader-pending','')}})();`
 
 const preloaderCriticalCss = `
@@ -109,7 +111,7 @@ export default defineNuxtConfig({
   },
 
   app: {
-    baseURL: process.env.NUXT_APP_BASE_URL || '/portfolio/',
+    baseURL,
     head: {
       htmlAttrs: {
         lang: 'en',
@@ -141,8 +143,8 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: 'favicon.svg' },
-        { rel: 'manifest', href: 'site.webmanifest' },
+        { rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
+        { rel: 'manifest', href: `${baseURL}site.webmanifest` },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
@@ -155,7 +157,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://matiaslance.github.io',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://matiaslance.github.io/portfolio/',
       contactApiToken: process.env.CONTACT_API_TOKEN,
     },
   },

@@ -60,9 +60,9 @@ useHead({
 <template>
   <div id="top" class="relative min-h-screen overflow-x-clip">
     <PreloaderTerminal />
-    <ElectricBackground class="z-10" />
 
     <div id="site-shell">
+      <ElectricBackground />
       <a href="#main-content" class="skip-link">Skip to content</a>
 
       <AppNavbar />
