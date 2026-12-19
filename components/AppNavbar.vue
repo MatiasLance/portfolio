@@ -4,6 +4,9 @@ import { nav, profile } from '~/data/portfolio'
 
 const activeSection = useActiveSection(nav.map((item) => item.id))
 
+const runtimeConfig = useRuntimeConfig()
+const homeHref = runtimeConfig.app.baseURL
+
 const menuOpen = ref(false)
 const scrolled = ref(false)
 const menuPanel = ref<HTMLElement | null>(null)
@@ -54,8 +57,8 @@ onBeforeUnmount(() => {
         "
       >
         <!-- Logo / Home -->
-        <NuxtLink
-          to="/"
+        <a
+          :href="homeHref"
           class="group flex min-h-11 items-center rounded-xl"
           :aria-label="`${profile.initials} — back to top`"
         >
@@ -64,15 +67,14 @@ onBeforeUnmount(() => {
           >
             {{ profile.initials }}
           </span>
-        </NuxtLink>
+        </a>
 
         <!-- Desktop Nav -->
         <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
-          <NuxtLink
+          <a
             v-for="item in nav"
             :key="item.id"
-            :to="`#${item.id}`"
-            external
+            :href="`#${item.id}`"
             class="relative rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-200"
             :class="
               activeSection === item.id
@@ -87,19 +89,18 @@ onBeforeUnmount(() => {
               class="absolute inset-x-3 -bottom-px h-px bg-gradient-to-r from-transparent via-white to-transparent"
               aria-hidden="true"
             />
-          </NuxtLink>
+          </a>
         </nav>
 
         <!-- Right Actions -->
         <div class="flex items-center gap-1.5">
-          <NuxtLink
-            to="#contact"
-            external
+          <a
+            href="#contact"
             class="btn-primary hidden !min-h-10 !px-4 !py-2 !text-[13px] sm:inline-flex"
           >
             Start a project
             <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
-          </NuxtLink>
+          </a>
 
           <button
             type="button"
@@ -154,11 +155,10 @@ onBeforeUnmount(() => {
             </div>
 
             <nav class="flex-1 overflow-y-auto px-3 py-5" aria-label="Mobile">
-              <NuxtLink
+              <a
                 v-for="(item, index) in nav"
                 :key="item.id"
-                :to="`#${item.id}`"
-                external
+                :href="`#${item.id}`"
                 class="group flex min-h-12 items-center justify-between rounded-xl px-3 transition-colors"
                 :class="
                   activeSection === item.id
@@ -179,23 +179,22 @@ onBeforeUnmount(() => {
                   :class="activeSection === item.id ? 'bg-white' : 'bg-transparent'"
                   aria-hidden="true"
                 />
-              </NuxtLink>
+              </a>
             </nav>
 
             <div class="space-y-4 border-t border-line px-5 py-5">
-              <NuxtLink to="#contact" external class="btn-primary w-full" @click="closeMenu">
+              <a href="#contact" class="btn-primary w-full" @click="closeMenu">
                 Start a project
                 <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
-              </NuxtLink>
+              </a>
 
               <div class="flex items-center justify-between gap-3 text-[11px] text-neutral-500">
-                <NuxtLink
-                  :to="`mailto:${profile.email}`"
+                <a
+                  :href="`mailto:${profile.email}`"
                   class="truncate transition-colors hover:text-neutral-300"
-                  external
                 >
                   {{ profile.email }}
-                </NuxtLink>
+                </a>
                 <span class="shrink-0 font-mono">{{ profile.timezone }}</span>
               </div>
             </div>
