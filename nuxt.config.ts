@@ -1,4 +1,10 @@
-const baseURL = process.env.NUXT_APP_BASE_URL || '/portfolio/'
+function normalizeBaseURL(value?: string) {
+  if (!value) return '/portfolio/'
+  if (value === '/') return '/'
+  return `/${value.replace(/^\/+|\/+$/g, '')}/`
+}
+
+const baseURL = normalizeBaseURL(process.env.NUXT_APP_BASE_URL)
 
 const preloaderBootScript = `(function(){try{var forced=new URLSearchParams(window.location.search).get('preloader')==='1';var seen=false;try{seen=window.sessionStorage.getItem('portfolio-preloader-seen')==='1'}catch(e){}if(forced||!seen){document.documentElement.setAttribute('data-preloader-pending','')}}catch(e){document.documentElement.setAttribute('data-preloader-pending','')}})();`
 
@@ -157,7 +163,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://matiaslance.github.io/portfolio/',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://matiaslance.github.io',
       contactApiToken: process.env.CONTACT_API_TOKEN,
     },
   },

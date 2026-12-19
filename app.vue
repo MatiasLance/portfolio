@@ -4,6 +4,11 @@ import PreloaderTerminal from '~/components/PreloaderTerminal.vue'
 
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = String(runtimeConfig.public.siteUrl).replace(/\/$/, '')
+const basePath = String(runtimeConfig.app.baseURL || '/').replace(/\/$/, '')
+const canonicalUrl =
+  basePath && basePath !== '/' && !siteUrl.endsWith(basePath)
+    ? `${siteUrl}${basePath}/`
+    : `${siteUrl}/`
 
 useSeoMeta({
   title: site.title,
@@ -11,7 +16,7 @@ useSeoMeta({
   ogType: 'website',
   ogTitle: site.title,
   ogDescription: site.description,
-  ogUrl: `${siteUrl}/`,
+  ogUrl: canonicalUrl,
   viewport: 'width=device-width, initial-scale-1',
   ogSiteName: profile.name,
   ogImage: site.ogImage,
@@ -30,7 +35,7 @@ const personSchema = {
   jobTitle: profile.role,
   description: site.description,
   email: `mailto:${profile.email}`,
-  url: `${siteUrl}/`,
+  url: canonicalUrl,
   image: site.ogImage,
   address: {
     '@type': 'PostalAddress',
@@ -47,7 +52,7 @@ const personSchema = {
 }
 
 useHead({
-  link: [{ rel: 'canonical', href: `${siteUrl}/` }],
+  link: [{ rel: 'canonical', href: canonicalUrl }],
   script: [
     {
       type: 'application/ld+json',
