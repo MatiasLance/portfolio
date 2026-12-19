@@ -102,7 +102,7 @@
             '--bolt-opacity': bolt.opacity,
           }"
           fill="none"
-          stroke="currentColor"
+          stroke="#ffffff"
           stroke-linecap="round"
           stroke-linejoin="round"
         />
