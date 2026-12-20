@@ -2,6 +2,8 @@
 import { profile, site, solutions, techCategories } from '~/data/portfolio'
 import PreloaderTerminal from '~/components/PreloaderTerminal.vue'
 
+useHashScrollWatcher()
+
 const runtimeConfig = useRuntimeConfig()
 const siteUrl = String(runtimeConfig.public.siteUrl).replace(/\/$/, '')
 const basePath = String(runtimeConfig.app.baseURL || '/').replace(/\/$/, '')
