@@ -80,33 +80,14 @@
       </div>
     </div>
 
-    <!-- Exit: electric lightning burst -->
-    <div v-if="exiting" class="lightning-exit" aria-hidden="true">
-      <div class="lightning-flash"></div>
-
-      <svg
-        class="lightning-bolts"
-        viewBox="0 0 1000 1000"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <polyline
-          v-for="bolt in lightningBolts"
-          :key="bolt.id"
-          :points="bolt.points"
-          :stroke-width="bolt.width"
-          class="lightning-bolt"
-          :style="{
-            '--bolt-delay': bolt.delay,
-            '--bolt-duration': bolt.duration,
-            '--bolt-opacity': bolt.opacity,
-          }"
-          fill="none"
-          stroke="#ffffff"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+    <!-- Exit: slow falling snow -->
+    <div v-if="exiting" class="snow-exit" aria-hidden="true">
+      <span
+        v-for="flake in snowflakes"
+        :key="flake.id"
+        class="snowflake"
+        :style="flake.style"
+      />
     </div>
   </div>
 </template>
@@ -116,16 +97,16 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { SPEED, usePreloader } from '~/composables/usePreloader'
 
 /**
- * CLI terminal preloader — greeting + fake loading + lightning exit.
+ * CLI terminal preloader — greeting + fake loading + slow snow exit.
  *
  * Tunables:
  * - SPEED in composables/usePreloader.ts scales the entire sequence.
  * - TYPING_SPEED / TYPE_JITTER control character-by-character typing.
- * - BOLT_COUNT controls lightning bolts during exit.
+ * - FLAKE_COUNT controls snowflakes during exit.
  */
 const TYPING_SPEED = 55
 const TYPE_JITTER = 22
-const BOLT_COUNT = 9
+const FLAKE_COUNT = 70
 const SPEED_VALUE = Math.max(0.1, SPEED)
 
 const COMMAND = './greet --user'
@@ -154,13 +135,9 @@ interface MatrixColumn {
   style: Record<string, string>
 }
 
-interface LightningBolt {
+interface Snowflake {
   id: number
-  points: string
-  width: number
-  delay: string
-  duration: string
-  opacity: number
+  style: Record<string, string>
 }
 
 const { visible, hide, markSeen } = usePreloader()
@@ -188,7 +165,7 @@ const tickerBars = computed(() => {
 })
 
 const matrixColumns = ref<MatrixColumn[]>([])
-const lightningBolts = ref<LightningBolt[]>([])
+const snowflakes = ref<Snowflake[]>([])
 
 // ---- Cancellable timers -----------------------------------------------------
 const timers = new Map<number, () => void>()
@@ -259,41 +236,30 @@ function buildMatrix() {
   })
 }
 
-function buildLightningBolts() {
-  const bolts: LightningBolt[] = []
+function buildSnowflakes() {
+  const flakes: Snowflake[] = []
 
-  for (let i = 0; i < BOLT_COUNT; i++) {
-    const startX = Math.random() * 1000
-    const startY = Math.random() * 160
-    const endX = startX + (Math.random() - 0.5) * 560
-    const endY = 820 + Math.random() * 200
+  for (let i = 0; i < FLAKE_COUNT; i++) {
+    const size = 1.5 + Math.random() * 3.5
+    const duration = 3.2 + Math.random() * 2.8
+    const delay = Math.random() * 0.9
+    const drift = -35 + Math.random() * 70
+    const opacity = 0.35 + Math.random() * 0.65
 
-    const segments = 7 + Math.floor(Math.random() * 5)
-    const pts: Array<{ x: number; y: number }> = [{ x: startX, y: startY }]
-
-    for (let s = 1; s < segments; s++) {
-      const t = s / segments
-      const baseX = startX + (endX - startX) * t
-      const baseY = startY + (endY - startY) * t
-      const jitter = 55 + Math.random() * 70
-      pts.push({
-        x: baseX + (Math.random() - 0.5) * jitter,
-        y: baseY + (Math.random() - 0.5) * jitter * 0.55,
-      })
-    }
-    pts.push({ x: endX, y: endY })
-
-    bolts.push({
+    flakes.push({
       id: i,
-      points: pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '),
-      width: 1.4 + Math.random() * 2.4,
-      delay: `${(Math.random() * 0.18).toFixed(2)}s`,
-      duration: `${(0.48 + Math.random() * 0.32).toFixed(2)}s`,
-      opacity: Number((0.68 + Math.random() * 0.32).toFixed(2)),
+      style: {
+        left: `${(Math.random() * 100).toFixed(2)}%`,
+        '--flake-size': `${size.toFixed(2)}px`,
+        '--fall-duration': `${duration.toFixed(2)}s`,
+        '--fall-delay': `${delay.toFixed(2)}s`,
+        '--drift-x': `${drift.toFixed(1)}px`,
+        '--flake-opacity': opacity.toFixed(2),
+      },
     })
   }
 
-  lightningBolts.value = bolts
+  snowflakes.value = flakes
 }
 
 // ---- Rendering helpers ------------------------------------------------------
@@ -374,7 +340,7 @@ async function runSequence() {
   startExit()
 }
 
-// ---- Exit: lightning burst --------------------------------------------------
+// ---- Exit: slow falling snow -----------------------------------------------
 function restoreBody() {
   if (!bodyLocked || typeof document === 'undefined') return
   document.body.style.overflow = previousBodyOverflow
@@ -407,10 +373,10 @@ function startExit() {
   clearTimers()
 
   if (!reducedMotion.value) {
-    buildLightningBolts()
+    buildSnowflakes()
   }
 
-  const delay = reducedMotion.value ? 180 : 940
+  const delay = reducedMotion.value ? 180 : 2600
   exitTimer = window.setTimeout(() => {
     exitTimer = null
     finishExit()
