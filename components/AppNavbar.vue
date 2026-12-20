@@ -3,6 +3,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-vue-next'
 import { nav, profile } from '~/data/portfolio'
 
 const activeSection = useActiveSection(nav.map((item) => item.id))
+const { navigateToHash } = useHashNavigation()
 
 const menuOpen = ref(false)
 const scrolled = ref(false)
@@ -29,6 +30,15 @@ function onScroll() {
 
 function closeMenu() {
   menuOpen.value = false
+}
+
+function onSectionClick(event: MouseEvent, hash: string) {
+  void navigateToHash(event, hash)
+}
+
+function onMobileSectionClick(event: MouseEvent, hash: string) {
+  closeMenu()
+  void navigateToHash(event, hash)
 }
 
 onMounted(() => {
@@ -58,6 +68,7 @@ onBeforeUnmount(() => {
           href="#top"
           class="group flex min-h-11 items-center rounded-xl"
           :aria-label="`${profile.initials} — back to top`"
+          @click="onSectionClick($event, '#top')"
         >
           <span
             class="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-white/[0.12] to-white/[0.02] font-mono text-[11px] font-medium tracking-[0.08em] text-white transition-colors group-hover:border-white/40"
@@ -79,6 +90,7 @@ onBeforeUnmount(() => {
                 : 'text-neutral-400 hover:bg-white/[0.03] hover:text-white'
             "
             :aria-current="activeSection === item.id ? 'true' : undefined"
+            @click="onSectionClick($event, `#${item.id}`)"
           >
             {{ item.label }}
             <span
@@ -94,6 +106,7 @@ onBeforeUnmount(() => {
           <a
             href="#contact"
             class="btn-primary hidden !min-h-10 !px-4 !py-2 !text-[13px] sm:inline-flex"
+            @click="onSectionClick($event, '#contact')"
           >
             Start a project
             <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
@@ -163,7 +176,7 @@ onBeforeUnmount(() => {
                     : 'text-neutral-400 hover:bg-white/[0.03] hover:text-white'
                 "
                 :aria-current="activeSection === item.id ? 'true' : undefined"
-                @click="closeMenu"
+                @click="onMobileSectionClick($event, `#${item.id}`)"
               >
                 <span class="flex items-center gap-3">
                   <span class="font-mono text-[10px] text-neutral-600">
@@ -180,7 +193,11 @@ onBeforeUnmount(() => {
             </nav>
 
             <div class="space-y-4 border-t border-line px-5 py-5">
-              <a href="#contact" class="btn-primary w-full" @click="closeMenu">
+              <a
+                href="#contact"
+                class="btn-primary w-full"
+                @click="onMobileSectionClick($event, '#contact')"
+              >
                 Start a project
                 <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
               </a>
