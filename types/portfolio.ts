@@ -179,14 +179,21 @@ export interface CurrentRole {
 /* Tech stack                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export type TechIconName = 'frontend' | 'backend' | 'cloud' | 'payments' | 'automation'
+export type TechIconName =
+  | 'frontend'
+  | 'backend'
+  | 'cloud'
+  | 'payments'
+  | 'automation'
+  | 'quality'
 
 export interface TechCategory {
   id: string
   label: string
   description: string
   icon: TechIconName
-  items: string[]
+  primaryItems: string[]
+  secondaryItems?: string[]
 }
 
 /* -------------------------------------------------------------------------- */
