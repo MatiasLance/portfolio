@@ -72,7 +72,7 @@ useHead({
     <PreloaderTerminal />
 
     <div id="site-shell">
-      <ElectricBackground />
+      <Snowfall />
       <a href="#main-content" class="skip-link">Skip to content</a>
 
       <AppNavbar />

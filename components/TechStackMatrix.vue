@@ -32,7 +32,7 @@ const techIcons = {
 
       <div class="grid gap-4 sm:grid-cols-2">
         <article
-          v-for="category in techCategories"
+          v-for="(category, index) in techCategories"
           :key="category.id"
           class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/30 p-5 transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface/50 hover:shadow-card"
         >
