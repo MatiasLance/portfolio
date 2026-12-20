@@ -648,7 +648,8 @@ export const techCategories: TechCategory[] = [
     label: 'Frontend',
     description: 'Interfaces that stay fast as they grow.',
     icon: 'frontend',
-    items: ['Nuxt.js', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML', 'CSS', 'Core Web Vitals'],
+    primaryItems: ['Nuxt.js', 'Vue.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'],
+    secondaryItems: ['HTML', 'CSS', 'Core Web Vitals'],
   },
   {
     id: 'backend',
@@ -657,14 +658,14 @@ export const techCategories: TechCategory[] = [
     icon: 'backend',
     primaryItems: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'SQL Optimization', 'Socket.IO'],
     secondaryItems: ['Node', 'Express', 'Python', 'Flask'],
-    icon: 'backend',
   },
   {
     id: 'cloud',
     label: 'DevOps & Cloud',
     description: 'Boring, observable infrastructure.',
     icon: 'cloud',
-    items: ['Docker', 'Docker Compose', 'Nginx', 'Nginx Proxy Manager', 'DigitalOcean', 'Linux', 'Cloudflare', 'Let\'s Encrypt', 'Kubernetes'],
+    primaryItems: ['Docker', 'Docker Compose', 'Nginx', 'Nginx Proxy Manager', 'Linux'],
+    secondaryItems: ['DigitalOcean', 'Cloudflare', "Let's Encrypt", 'Kubernetes'],
   },
   {
     id: 'payments',
@@ -673,21 +674,22 @@ export const techCategories: TechCategory[] = [
     icon: 'payments',
     primaryItems: ['Stripe', 'Square', 'Afterpay', 'PayPal', 'Payment Webhooks'],
     secondaryItems: ['WooCommerce', 'Google Search Console', 'Meta Pixel', 'TikTok Pixel'],
-    icon: 'payments',
   },
   {
     id: 'automation',
     label: 'Automation & Workflows',
     description: 'Connected tools that eliminate manual ops.',
     icon: 'automation',
-    items: ['n8n', 'Zapier', 'HubSpot', 'monday.com', 'Webhooks', 'Make', 'Slack', 'Google Apps Script'],
+    primaryItems: ['n8n', 'Zapier', 'Make', 'Webhooks'],
+    secondaryItems: ['HubSpot', 'monday.com', 'Slack', 'Google Apps Script'],
   },
   {
     id: 'quality',
     label: 'Quality & Observability',
     description: 'Testing, CI/CD, and monitoring in production.',
-    icon: 'shield-check',
-    items: ['Git', 'GitHub Actions', 'PHPUnit', 'Pest', 'Vitest', 'Sentry', 'Uptime Kuma'],
+    icon: 'quality',
+    primaryItems: ['Git', 'GitHub Actions', 'PHPUnit', 'Pest', 'Vitest'],
+    secondaryItems: ['Sentry', 'Uptime Kuma'],
   },
 ]
 

@@ -47,7 +47,10 @@ const personSchema = {
   sameAs: profile.social.filter((link) => link.label !== 'Email').map((link) => link.href),
   knowsAbout: [
     ...new Set([
-      ...techCategories.flatMap((category) => category.items),
+      ...techCategories.flatMap((category) => [
+        ...category.primaryItems,
+        ...(category.secondaryItems ?? []),
+      ]),
       ...solutions.map((solution) => solution.title),
     ]),
   ],
